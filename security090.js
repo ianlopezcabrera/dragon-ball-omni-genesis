@@ -47,14 +47,24 @@ async function manageSecondFactor090(){
     if(!result.token)throw Error('No se ha confirmado la activación.');
     tokenCloud=result.token;sessionStorage.setItem(CLOUD_TOKEN,tokenCloud);applyRemote(result);render();return;
   }
-  if(!info.owner){if(info.required){await securityPrompt090('Autenticación en dos pasos',['Tu autenticador está activo y es obligatorio. Guarda tus códigos de recuperación en un lugar privado.'],[],'Cerrar');return;}if(!confirm('¿Retirar tu autenticador? Se cerrarán las sesiones de la cuenta.'))return;const a=await securityPrompt090('Retirar autenticador',[],[['password','Contraseña actual','password'],['code','Código nuevo de autenticación','password']],'Retirar 2FA');await rpc('/mfa090',{act:'selfRemove',password:a.password,secondFactor:a.code});await logout();return;}
-  const state=await rpc('/mfa090',{act:'list'});
-  const roleChoices=state.roles.filter(r=>!['owner','coowner','admin'].includes(r.id));
-  const roles=roleChoices.map(r=>'<label><input type="checkbox" name="role090" value="'+E(r.id)+'" '+(state.configured.includes(r.id)?'checked':'')+'> '+E(r.name)+'</label>').join('');
-  const rows=state.rows.map(r=>'<li>'+E(r.name)+' · '+(r.active?'Activo':'Sin vincular')+(r.required?' · Obligatorio':' · Opcional')+(r.lastAdminReset?' <small class="muted">· Última gestión: '+E(r.lastAdminReset.at)+'</small>':'')+'</li>').join('');
-  dialog('Administrar autenticación en dos pasos','<p class="muted">Retirar o restablecer revoca las sesiones de la cuenta. Los rangos obligatorios deberán vincular un autenticador de nuevo.</p><ul>'+rows+'</ul>'+field('Operación','operation','select','roles',true,[{value:'roles',label:'Guardar rangos obligatorios'},{value:'reset',label:'Restablecer y exigir nueva vinculación'},{value:'remove',label:'Retirar 2FA (si el rango lo permite)'}])+roles+field('Cuenta para restablecer','target','select','',false,state.rows.filter(r=>r.id!==1).map(r=>({value:String(r.id),label:r.name})))+field('Tu contraseña','password','password','',true)+field('Un código nuevo de tu autenticador','proof','password','',true),async(f,form)=>{
-    await rpc('/mfa090',{act:f.operation,id:Number(f.target),roles:[...form.querySelectorAll('[name=role090]:checked')].map(x=>x.value),password:f.password,secondFactor:f.proof});toast('Configuración de autenticación guardada.');return true;
-  });
+  if(info.required){await securityPrompt090('Autenticación en dos pasos',['Tu autenticador está activo y es obligatorio. Conserva tus códigos de recuperación en privado.'],[],'Cerrar');return;}
+  if(!confirm('¿Retirar tu autenticador? Se cerrarán las sesiones de la cuenta.'))return;
+  const a=await securityPrompt090('Retirar autenticador',[],[['password','Contraseña actual','password'],['code','Código nuevo de autenticación','password']],'Retirar 2FA');await rpc('/mfa090',{act:'selfRemove',password:a.password,secondFactor:a.code});await logout();
+}
+function canManageMfa090(){return originalOwner(me)&&!me.temporary&&!lab159&&!preview157&&canWrite080()&&allow('users');}
+async function adminMfaAccount090(id){
+ if(!canManageMfa090()||!db.users.some(x=>x.id===id)||id===1)return;
+ const session=tokenCloud,state=await rpc('/mfa090',{act:'account',id});
+ if(session!==tokenCloud||!canManageMfa090())return;
+ const target=state.account;
+ dialog('Autenticación en dos pasos · '+target.name,`<div class="card"><p><b>${target.active?'Autenticador activo':'Sin autenticador vinculado'}</b> · ${target.required?'Obligatorio':'Opcional'}</p>${target.lastAdminReset?'<p>Última gestión: '+E(date(target.lastAdminReset.at))+'</p>':''}<p class="muted">Restablecer revoca las sesiones y exige volver a vincular un autenticador. Retirar solo elimina la obligación adicional si el rango lo permite.</p></div>`+field('Operación','operation','select','reset',true,[{value:'reset',label:'Restablecer y exigir nueva vinculación'},...(!target.required?[{value:'remove',label:'Retirar 2FA'}]:[])])+field('Tu contraseña','password','password','',true)+field('Código nuevo de tu autenticador','proof','password','',true),async data=>{
+ if(session!==tokenCloud||!canManageMfa090())throw Error('Sesión no autorizada.');await rpc('/mfa090',{act:data.operation,id,password:data.password,secondFactor:data.proof});toast('Autenticación de la cuenta actualizada.');return true;});
+}
+async function adminMfaPolicy090(){
+ if(!canManageMfa090())return;const session=tokenCloud,state=await rpc('/mfa090',{act:'policy'});if(session!==tokenCloud||!canManageMfa090())return;
+ const roles=state.roles.filter(r=>!['owner','coowner','admin'].includes(r.id));
+ dialog('Usuarios · Política de 2FA','<p>Owner, Co-Owner y Admin requieren siempre un autenticador. Selecciona los demás rangos obligatorios.</p>'+roles.map(r=>'<label class="field"><input type="checkbox" name="role090" value="'+E(r.id)+'" '+(state.configured.includes(r.id)?'checked':'')+'> '+E(r.name)+'</label>').join('')+field('Tu contraseña','password','password','',true)+field('Código nuevo de tu autenticador','proof','password','',true),async(data,form)=>{if(session!==tokenCloud||!canManageMfa090())throw Error('Sesión no autorizada.');await rpc('/mfa090',{act:'roles',roles:[...form.querySelectorAll('[name=role090]:checked')].map(x=>x.value),password:data.password,secondFactor:data.proof});toast('Requisitos de autenticación guardados.');return true;});
+
 }
 
 document.addEventListener('click',e=>{

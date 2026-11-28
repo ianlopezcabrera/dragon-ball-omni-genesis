@@ -9,3 +9,6 @@
 /* The custom rail is outside #app; never allow it to cover a modal or a dropdown. */
 body:has(#modal .modalback,.pick088-panel:not([hidden]),dialog[open],.context-help-pop087) .side-scroll088{visibility:hidden!important;pointer-events:none!important}
 @media(max-width:600px){.ops090{max-height:94dvh}.ops-head090,.ops-foot090{padding:10px 12px}.ops-tabs090{padding:8px 12px;flex-wrap:nowrap;overflow-x:auto}.ops-tabs090 button{flex:none}.ops-body090{padding:10px 12px}.ops-title090 h2{font-size:1rem}.ops-title090 p{display:none}.patch-finder-row090{gap:8px}.patch-finder-action090{max-width:46%}}
+
+/* Keep primary administrative actions in their respective sections. */
+.patch-routed090{display:none!important}.patch-context090{margin-block:12px}.patch-context090 h2{margin-bottom:10px}.patch-context090 .patch-tools-grid090{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.patch-context090 .patch-tools-grid090>div{min-width:0}.patch-context090 button{white-space:normal;overflow-wrap:anywhere;width:100%;text-align:left}
