@@ -40,32 +40,33 @@ async function login090(register,credentials,form){
 
 async function manageSecondFactor090(){
   const info=await rpc('/mfa090',{act:'status'});
-  if(lab159){const scope=labScope090();if(info.active&&info.required){await securityPrompt090('Autenticación simulada',['Autenticador ficticio activo y obligatorio. No uses códigos reales.'],[],'Cerrar');return;}const act=info.active?'selfRemove':'selfActivate';const a=await securityPrompt090(info.active?'Retirar autenticador ficticio':'Vincular autenticador ficticio',['Usa la contraseña de pruebas (inicial: Pruebas090!) y el código ficticio 123456. No se genera ningún acceso real.'],[['password','Contraseña ficticia','password'],['code','Código ficticio','text']],'Confirmar');if(scope!==labScope090())throw Error('Perfil cambiado.');await rpc('/mfa090',{act,password:a.password,secondFactor:a.code});toast('Autenticación ficticia actualizada.');return;}
+  if(lab159){const scope=labScope090();if(info.active&&info.required){await securityPrompt090('Autenticación simulada',['Autenticador ficticio activo y obligatorio. No uses códigos reales.'],[],'Cerrar');return;}const act=info.active?'selfRemove':'selfActivate';if(info.active){if(!await confirm091('¿Retirar el autenticador ficticio?'))return;if(scope!==labScope090())throw Error('Perfil cambiado.');await rpc('/mfa090',{act,confirm:true});toast('Autenticación ficticia actualizada.');return;}const a=await securityPrompt090('Vincular autenticador ficticio',['Usa la contraseña de pruebas (inicial: Pruebas090!) y el código ficticio 123456. No se genera ningún acceso real.'],[['password','Contraseña ficticia','password'],['code','Código ficticio','text']],'Confirmar');if(scope!==labScope090())throw Error('Perfil cambiado.');await rpc('/mfa090',{act,password:a.password,secondFactor:a.code});toast('Autenticación ficticia actualizada.');return;}
   if(!info.active){
     const a=await securityPrompt090('Activar autenticación en dos pasos',[],[['password','Contraseña actual','password']],'Continuar');
     const creds={username:me.name,password:a.password,device:deviceInfo(),factorAction:'begin'};
     const result=await login090(false,creds);
     if(!result.token)throw Error('No se ha confirmado la activación.');
-    tokenCloud=result.token;sessionStorage.setItem(CLOUD_TOKEN,tokenCloud);applyRemote(result);render();return;
+    tokenCloud=result.token;durableSession091.setItem(CLOUD_TOKEN,tokenCloud);applyRemote(result);render();return;
   }
   if(info.required){await securityPrompt090('Autenticación en dos pasos',['Tu autenticador está activo y es obligatorio. Conserva tus códigos de recuperación en privado.'],[],'Cerrar');return;}
-  if(!confirm('¿Retirar tu autenticador? Se cerrarán las sesiones de la cuenta.'))return;
-  const a=await securityPrompt090('Retirar autenticador',[],[['password','Contraseña actual','password'],['code','Código nuevo de autenticación','password']],'Retirar 2FA');await rpc('/mfa090',{act:'selfRemove',password:a.password,secondFactor:a.code});await logout();
+  if(!await confirm091('¿Retirar tu autenticador? Se cerrarán las sesiones de la cuenta.'))return;
+  await rpc('/mfa090',{act:'selfRemove',confirm:true});await logout();
 }
 function canManageMfa090(){return originalOwner(me)&&!me.temporary&&(!lab159||labArea159()==='staff')&&!preview157&&canWrite080()&&allow('users');}
 async function adminMfaAccount090(id){
- if(!canManageMfa090()||!db.users.some(x=>x.id===id)||id===1)return;
+ if(!canManageMfa090()||!db.users.some(x=>x.id===id))return;
  const session=labScope090(),state=await rpc('/mfa090',{act:'account',id});
  if(session!==labScope090()||!canManageMfa090())return;
- const target=state.account;
- dialog('Autenticación en dos pasos · '+target.name,`<div class="card"><p><b>${target.active?'Autenticador activo':'Sin autenticador vinculado'}</b> · ${target.required?'Obligatorio':'Opcional'}</p>${target.lastAdminReset?'<p>Última gestión: '+E(date(target.lastAdminReset.at))+'</p>':''}<p class="muted">Restablecer revoca las sesiones y exige volver a vincular un autenticador. Retirar solo elimina la obligación adicional si el rango lo permite.</p></div>`+field('Operación','operation','select','reset',true,[{value:'reset',label:'Restablecer y exigir nueva vinculación'},...(!target.required?[{value:'remove',label:'Retirar 2FA'}]:[])])+field(lab159?'Contraseña ficticia (inicial: Pruebas090!)':'Tu contraseña','password','password','',true)+field(lab159?'Código ficticio (123456)':'Código nuevo de tu autenticador','proof','password','',true),async data=>{
- if(session!==labScope090()||!canManageMfa090())throw Error('Sesión no autorizada.');await rpc('/mfa090',{act:data.operation,id,password:data.password,secondFactor:data.proof});toast('Autenticación de la cuenta actualizada.');return true;});
+ const t=state.account,ops=[{value:'reset',label:'Restablecer autenticador'},...(t.required?[]:[{value:'remove',label:'Retirar autenticador'}]),{value:t.exempt?'require':'exempt',label:t.exempt?'Retirar excepción':'Eximir del 2FA obligatorio'}];
+ dialog('2FA · '+t.name,`<div class="card"><p><b>${t.active?'Autenticador activo':'Sin autenticador'}</b> · ${t.exempt?'Exento':t.required?'Obligatorio':'Opcional'}</p><p>La excepción elimina la obligación por rango. Si la cuenta tiene un autenticador vinculado, seguirá pidiéndolo hasta que lo retires. Restablecer o retirar el autenticador cierra sus sesiones.</p></div>`+field('Acción','operation','select',ops[ops.length-1].value,true,ops),async data=>{
+ if(session!==labScope090()||!canManageMfa090())throw Error('Sesión no autorizada.');
+ if(!await confirm091('¿Confirmas este cambio de seguridad para '+t.name+'?'))return false;
+ if(session!==labScope090())throw Error('Ha cambiado la sesión.');await rpc('/mfa090',{act:data.operation,id,confirm:true});toast('Cambio guardado.');return true;});
 }
 async function adminMfaPolicy090(){
  if(!canManageMfa090())return;const session=labScope090(),state=await rpc('/mfa090',{act:'policy'});if(session!==labScope090()||!canManageMfa090())return;
  const roles=state.roles.filter(r=>!['owner','coowner','admin'].includes(r.id));
- dialog('Usuarios · Política de 2FA','<p>Owner, Co-Owner y Admin requieren siempre un autenticador. Selecciona los demás rangos obligatorios.</p>'+roles.map(r=>'<label class="field"><input type="checkbox" name="role090" value="'+E(r.id)+'" '+(state.configured.includes(r.id)?'checked':'')+'> '+E(r.name)+'</label>').join('')+field(lab159?'Contraseña ficticia (inicial: Pruebas090!)':'Tu contraseña','password','password','',true)+field(lab159?'Código ficticio (123456)':'Código nuevo de tu autenticador','proof','password','',true),async(data,form)=>{if(session!==labScope090()||!canManageMfa090())throw Error('Sesión no autorizada.');await rpc('/mfa090',{act:'roles',roles:[...form.querySelectorAll('[name=role090]:checked')].map(x=>x.value),password:data.password,secondFactor:data.proof});toast('Requisitos de autenticación guardados.');return true;});
-
+ dialog('Usuarios · Política de 2FA','<p>Owner, Co-Owner y Admin requieren 2FA por defecto. Puedes dar excepciones individuales desde Usuarios. Selecciona los demás rangos para los que será obligatorio.</p>'+roles.map(r=>'<label class="field"><input type="checkbox" name="role090" value="'+E(r.id)+'" '+(state.configured.includes(r.id)?'checked':'')+'> '+E(r.name)+'</label>').join(''),async(data,form)=>{if(session!==labScope090()||!canManageMfa090())throw Error('Sesión no autorizada.');if(!await confirm091('¿Guardar los requisitos de 2FA?'))return false;if(session!==labScope090())throw Error('Ha cambiado la sesión.');await rpc('/mfa090',{act:'roles',roles:[...form.querySelectorAll('[name=role090]:checked')].map(x=>x.value),confirm:true});toast('Requisitos guardados.');return true;});
 }
 
 document.addEventListener('click',e=>{
