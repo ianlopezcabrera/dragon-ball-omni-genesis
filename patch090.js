@@ -23,7 +23,6 @@ function patchToolGroups090(){
  add('Reportes de errores',[patchRealOwner090()&&patchButton090('Seguimiento de incidencias','operations',['Seguimiento de incidencias'])],'bugs');
  add('Copias de seguridad',[patchRealOwner090()&&patchButton090('Copias operativas del Worker','operations',['Copias operativas del Worker'])],'backups');
  add('Trabajo del Staff',[f.staff&&ui1513('Tareas internas','tasks'),owner&&staffButton157('Estadísticas del Staff','stats'),(db.records.drafts159||[]).length||copyModules159.some(k=>allow(k,'manage'))?button159('Borradores','drafts'):'',write&&(db.features159?.bulk||[]).length&&button159('Edición masiva','bulkMenu'),write&&bulk&&button159('Duplicación y dependencias','copies'),f.admin&&write&&ui1513('Contenido incompleto','inspect')],null);
- add('Comunidad',[button159('Esferas del Dragón','dragons')],null);
  add('Pruebas',[db.features159?.testerGuide&&button159('FAQ de Tester','testerGuide'),lab159&&button159('Reportar fallo de pruebas','testerReport'),db.features159?.testerGuide&&button159('Mis reportes de pruebas','testerReports'),owner&&!labRestricted090()&&db.features159?.testerGuide&&button159('Editar FAQ de Tester','testerGuideEdit'),(lab159||db.features159?.testerGuide)&&button159('Historial de pruebas','testHistory092'),lab159&&patchButton090('Cobertura y límites de las pruebas','labCoverage')],null);
  return groups;
 }
