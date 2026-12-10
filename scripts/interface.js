@@ -1,4 +1,4 @@
-/* Omni Genesis 1.1.1 — accessible controls and player workflows. Native fields remain the source of truth. */
+                                                                                                              
 'use strict';
 (() => {
   const doc=document, norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -6,7 +6,7 @@
   const button=(text,fn,cls='')=>{const b=node('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;};
   const fieldLabel=e=>{const label=e.labels?.[0]||e.closest('.field')?.querySelector('label');let text='';if(label){const copy=label.cloneNode(true);copy.querySelectorAll('input,select,textarea,button,.pick088,.ux110-select').forEach(n=>n.remove());text=copy.textContent.trim();}return e.getAttribute('aria-label')||text||e.name||'Seleccionar';};
   const pickerMap=new WeakMap(), live=new Set();let active=null,scheduled=false,uid=0;
-  // Preserve user lookup facilities from the previous control, using only projected account fields.
+                                                                                                    
   function userMetadata(s,options){let users=[],roles=[],self=null;try{users=db.users||[];roles=db.roles||[];self=me?.id;}catch{}const byId=new Map(users.map(u=>[String(u.id),u])), roleNames=new Map(roles.map(r=>[r.id,r.name]));const entries=options.filter(x=>x.o.value);if(s.dataset.userSelector088!=='1'&&(!entries.length||!entries.every(x=>{const u=byId.get(x.o.value);return u&&(x.text===u.name||x.text===u.name+' #'+u.id);})))return false;
     for(const x of entries){const u=byId.get(x.o.value);if(!u)continue;const allowed=!u.directory086||u.directory086==='normal'||String(self)===x.o.value||self===1;x.meta={id:u.displayId1513??u.id,roles:(u.roles||[]).map(r=>roleNames.get(r)||r),self:String(self)===x.o.value,status:allowed?(u.disabled?'Deshabilitada':u.temporary?'Contraseña temporal':(u.sanctions||[]).some(a=>a.kind==='Suspensión'&&!a.revoked&&(!a.until||Date.parse(a.until)>Date.now()))?'Suspendida':u.created||u.lastLogin?'Disponible':''):''};}return true;}
   function watch(e,k,proto,cb){try{const d=Object.getOwnPropertyDescriptor(proto,k);if(d?.get&&d?.set&&!Object.hasOwn(e,k))Object.defineProperty(e,k,{configurable:true,get(){return d.get.call(this)},set(v){d.set.call(this,v);cb();}});}catch{}}
@@ -52,7 +52,7 @@
   doc.addEventListener('invalid',e=>{const p=pickerMap.get(e.target);if(!p)return;e.preventDefault();const f=e.target.form;const err=f?.querySelector('#modalerror');if(err)err.textContent=fieldLabel(e.target)+': '+e.target.validationMessage;queueMicrotask(()=>{if(!active&&p.b.isConnected&&!p.b.hidden&&p.b.getClientRects().length){p.b.focus();openPicker(e.target);}});},true);
   doc.addEventListener('reset',()=>queueMicrotask(scan),true);doc.addEventListener('click',e=>{const l=e.target.closest?.('label');const s=l?.control;if(s?.tagName==='SELECT'&&pickerMap.has(s)&&!e.target.closest('button,input,select,textarea')){e.preventDefault();openPicker(s);}},true);
   new MutationObserver(records=>{if(records.some(r=>!r.target.closest?.('.ux110-picker,.ux110-select')&&(r.target.matches?.('select,option,optgroup,.field,label,fieldset')||r.type==='childList'&&[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches?.('select,option,optgroup,.field,label,form')||n.querySelector?.('select,.field'))))))schedule();}).observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','selected','required','multiple','label','value','hidden','style','class']});
-  // Stable synchronization for direct script writes to .value/.selectedIndex (which do not fire mutations).
+                                                                                                            
   doc.addEventListener('focusin',e=>{if(e.target.matches?.('select'))sync(e.target);},true);doc.addEventListener('change',e=>{if(e.target.matches?.('select'))schedule();},true);scan();
   window.ux110Picker={scan,sync};window.enhanceControls088=scan;
 
@@ -78,7 +78,7 @@
   };
 })();
 
-/* Character wizard: operates on the original form and sends the original validated payload. */
+                                                                                               
 function setupCharacter110(root){
   const form=root.querySelector('form');if(!form||form.dataset.character110)return;form.dataset.character110='1';
   const sectionList=[...form.querySelectorAll(':scope > details.card')];if(!sectionList.length)return;
@@ -122,7 +122,7 @@ function setupCharacter110(root){
   all.forEach((g,i)=>{g.step=btn110((i+1)+'. '+g.title,()=>{if(i<=current){showStep(i);return;}for(let j=current;j<i;j++)if(!validate(j))return;showStep(i);});bar.append(g.step);});
   let invalidPending=false;form.addEventListener('invalid',e=>{const i=all.findIndex(g=>g.panel.contains(e.target));if(i>=0&&!invalidPending){invalidPending=true;if(i!==current)showStep(i);queueMicrotask(()=>{invalidPending=false;});}},true);form.addEventListener('submit',e=>{if(current!==all.length-1){e.preventDefault();e.stopImmediatePropagation();advance();}},true);
   form.addEventListener('keydown',e=>{if(current!==all.length-1&&e.key==='Enter'&&e.target.matches('input:not([type=button]):not([type=submit])')){e.preventDefault();advance();}});
-  // Full draft is explicit and scoped to account, race, server and environment. No backend mutation.
+                                                                                                     
   const scope=()=>JSON.stringify([String(window.OMNI_API||location.origin),lab159?'lab:'+labArea159()+':'+prod159?.id+':'+labRole159:'prod:'+me?.id+':'+(me?.created||''),raceInput.value]);
   const key='omni110:sheet:'+scope();const isSame=()=>key==='omni110:sheet:'+scope();const status=el('p','','ux110-hint');const draftBox=el('div',null,'ux110-draft');
   const clear=()=>{try{localStorage.removeItem(key);}catch{}status.textContent='';};const previousClear=form.clearDraft090;form.clearDraft090=()=>{previousClear?.();if(isSame())clear();};
@@ -134,7 +134,7 @@ function setupCharacter110(root){
   showStep(0);
 }
 
-/* Activity options and request center use the existing server-validated handlers. */
+                                                                                     
 function activityIssues110(a,s,t){const issues=[];if(!s||!approved('sheets',s))return ['Necesitas una ficha aprobada.'];if(!t)return ['Selecciona un objetivo.'];
   if(a.kind==='trust')return mentorIssues096(s,t);
   if(a.kind==='achievement')return (s.achievements154||[]).includes(t.id)?['Ya obtenido.']:[];
@@ -174,7 +174,7 @@ function chooseActivity111(id){if(!canWrite080()||!allow('training','create')||!
 function chooseSheetRequest111(){if(!canWrite080()||!allow('sheets'))return;const own=(db.records.sheets||[]).filter(s=>s.owner===me.id&&approved('sheets',s));if(!own.length)return toast('Necesitas una ficha aprobada.');if(own.length===1)return clickNarrative080('sheetRequest',[own[0].id]);return originalDialogCloud('Modificar ficha',field('Personaje','sheet111','select','',true,own.map(s=>({value:s.id,label:recordName('sheets',s)}))),f=>{if(!own.some(x=>x.id===f.sheet111))throw Error('Ficha no disponible.');setTimeout(()=>clickNarrative080('sheetRequest',[f.sheet111]).catch(notifyError),0);return true;},{label:'Continuar'});}
 function accountPanel111(id){if(!originalOwner(me)||!canWrite080()||viewMode()||!allow('users'))return;const u=db.users.find(x=>x.id===id);if(!u)return;const reservations=Object.entries(u.variantReservations||{});return show('Reservas y créditos · '+u.name,`<div class="card"><h3>Accesos y créditos</h3><p>Ki legendario: ${E(u.legendaryKiCredits||0)} · Créditos de Spin: ${E(u.spinCredits||0)}</p>${ui1513('Editar accesos y créditos','accountCredits083',[u.id])}</div><div class="card"><h3>Variantes reservadas</h3><p>Retirar una reserva permite volver a realizar la tirada para esa raza. No cambia fichas existentes.</p>${reservations.map(([rid,x])=>{const r=record('raceDefinitions',rid),name=v=>v?r?.variants?.find(t=>t.id===v)?.name||'No disponible':'Ninguna';return `<div class="sub"><b>${E(r?.name||rid)}</b><p>Principal: ${E((x.variants||[x.variant]).map(name).join(' · '))}</p><p>Secundaria: ${E((x.secondaries||[x.secondary]).map(name).join(' · '))}</p>${ui1513('Restablecer reserva','accountReset083',[u.id,rid],'danger')}</div>`;}).join('')||empty('No hay reservas pendientes.')}</div>`);}
 function installUX110(){
-  // Use only projected data and the established permission checks; no new privileged routes.
+                                                                                             
   requestsPage080=requestHub110;
   const previousClick=click1513;click1513=async function(act,args){if(act==='ux111Activity')return chooseActivity111(args[0]);if(act==='ux111SheetRequest')return chooseSheetRequest111();if(act==='ux111Account')return accountPanel111(args[0]);return previousClick(act,args);};
   const previousUser=handlers.userDetail;handlers.userDetail=function(id){const result=previousUser(id);if(originalOwner(me)&&canWrite080()&&!viewMode()&&allow('users')&&db.users.some(x=>x.id===id)){const form=document.querySelector('#modal .modal form');if(form){const html=`<div class="card"><h3>Reservas y accesos de rol</h3>${ui1513('Gestionar reservas y créditos','ux111Account',[id])}</div>`;const footer=form.querySelector('.footer');if(footer)footer.insertAdjacentHTML('beforebegin',html);else form.insertAdjacentHTML('beforeend',html);}}return result;};
@@ -194,7 +194,7 @@ function installUX110(){
 }
 installUX110();
 
-/* Edición de catálogos y tratamiento de errores de imagen. */
+                                                              
 (()=>{'use strict';
  const q=(s,r=document)=>r.querySelector(s);
  const groups={

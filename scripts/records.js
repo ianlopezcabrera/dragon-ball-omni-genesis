@@ -1,4 +1,4 @@
-/* Omni Genesis 0.9.4. Dependency search and direct deletion preview. */
+                                                                        
 const cascadeModules094=['catalogs','shop','raceDefinitions','methods','locations','teachers'];
 const dependencyLabel094=k=>({settings:'Configuración',schemas:'Esquemas',categories:'Categorías',menu:'Menú',restricted:'Referencia restringida',limit:'Límite de seguridad',activities:'Actividades',drafts159:'Borradores',races:'Propuestas de raza',training:'Entrenamientos',history080:'Historial narrativo',versions080:'Versiones de fichas'}[k]||labels159[k]||NAMES[k]||k);
 function dependencySearch094(text){return String(text??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}

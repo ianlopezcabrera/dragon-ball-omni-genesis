@@ -1,4 +1,4 @@
-// Login forms are constructed with DOM nodes so secrets never enter HTML templates or storage.
+                                                                                               
 function securityPrompt090(title, lines, inputs, label, qr=null) {
   return new Promise((resolve,reject)=>{
     const modal=document.createElement('dialog'), form=document.createElement('form');
