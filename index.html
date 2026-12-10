@@ -74,4 +74,39 @@ html:not(.mobile1512) .top>.top-heading081{flex:1 1 0;min-width:min(160px,35%);a
 html:not(.mobile1512) .top>.actions{flex:0 1 auto;align-self:center;align-items:center;justify-content:flex-end;min-width:0;}
                                                                               
 .mobile1512 .top>.actions{flex:1 1 100%;justify-content:flex-start;align-items:center;}
-</style></head><body><div id="app"></div><div id="modal"></div><link rel="stylesheet" href="styles/security.css"><link rel="stylesheet" href="styles/identity.css"><link rel="stylesheet" href="styles/motion.css"><link rel="stylesheet" href="styles/interface.css"><script src="scripts/dialogs.js" defer></script><script src="scripts/drafts.js" defer></script><script src="scripts/qr.js" defer></script><script src="scripts/security.js" defer></script><script src="scripts/config.js"></script><script src="scripts/pranks.js" defer></script><script src="scripts/support.js" defer></script><script src="scripts/navigation.js" defer></script><script src="scripts/sidebar.js" defer></script><script src="scripts/records.js" defer></script><script src="scripts/integrations.js" defer></script><script src="scripts/app.js?f08e7e0e6bf3" defer></script><script src="scripts/discord.js?707548200037" defer></script><script src="scripts/motion.js" defer></script><script src="scripts/interface.js" defer></script></body></html>
+/* Shared rank presentation. Sized by content; no fixed badge widths. */
+.account-role-label{
+ display:inline-flex;align-items:center;justify-content:flex-start;vertical-align:middle;gap:6px;
+ flex:0 0 auto;min-width:0;max-width:100%;margin:2px 0;padding:4px 9px;
+ border:1px solid var(--account-role-color,var(--muted));border-color:color-mix(in srgb,var(--account-role-color,var(--muted)) 72%,var(--muted));border-radius:8px;
+ background:color-mix(in srgb,var(--account-role-color,var(--muted)) 9%,var(--panel));
+ color:var(--text);color:color-mix(in srgb,var(--account-role-color,var(--muted)) 36%,var(--text));
+ font-size:12px;font-weight:650;line-height:1.35;letter-spacing:normal;
+ text-transform:none;white-space:normal;word-break:normal;overflow-wrap:normal;overflow:visible;
+}
+.account-role-label .account-role-name-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;border:0!important;}
+.account-role-label .account-role-name{display:block;flex:0 1 auto;min-width:0;white-space:normal;word-break:normal;overflow-wrap:break-word;line-height:inherit;}
+.account-role-label .account-role-icon{display:inline-block;flex:0 0 auto;width:16px;height:16px;min-width:16px;min-height:16px;object-fit:contain;vertical-align:middle;margin:0;padding:0;max-width:none;}
+.account-role-label .account-role-symbol{width:auto;height:auto;min-width:0;min-height:0;max-width:7em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;}
+.account-role-editor{display:grid;gap:10px;min-width:0;}
+.account-role-editor [hidden]{display:none!important;}
+.account-role-editor [data-role-icon-preview]{display:flex;align-items:center;min-height:38px;}
+.account-role-editor [data-role-icon-upload]{margin-block:8px;}
+.account-role-editor [data-role-icon-upload] input{display:block;max-width:100%;}
+/* Preserve desktop columns, with local horizontal scrolling when needed. */
+@media (min-width:781px){
+ html:not(.mobile1512) :is(#users-table1513,#public-users-table) .tablewrap{overflow-x:auto;max-width:100%;}
+ html:not(.mobile1512) :is(#users-table1513,#public-users-table) .tablewrap table{width:100%;min-width:100%;max-width:none;table-layout:auto;}
+ html:not(.mobile1512) :is(#users-table1513,#public-users-table) .tablewrap :is(th,td){padding:12px 10px;vertical-align:middle;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;}
+ html:not(.mobile1512) :is(#users-table1513,#public-users-table) .tablewrap th{white-space:normal!important;}
+ html:not(.mobile1512) #users-table1513 .tablewrap td:is([data-label1510="Última conexión"],[data-label1510="Registro"]){min-width:96px;white-space:normal!important;}
+ html:not(.mobile1512) :is(#users-table1513,#public-users-table) .tablewrap td[data-label1510="Usuario"]{min-width:108px;max-width:260px;white-space:normal!important;overflow-wrap:anywhere!important;}
+ html:not(.mobile1512) :is(#users-table1513,#public-users-table) .tablewrap td:is([data-label1510="Rangos"],[data-label1510="Rango"]){min-width:110px;}
+ html:not(.mobile1512) :is(#users-table1513,#public-users-table) .tablewrap .account-role-label{max-width:240px;}
+ html:not(.mobile1512) :is(#users-table1513,#public-users-table) .tablewrap .account-role-name{white-space:normal;overflow-wrap:break-word;}
+ html:not(.mobile1512) #users-table1513 .tablewrap td[data-label1510="Acciones"] .actions{display:flex;gap:6px;flex-wrap:wrap;min-width:132px;max-width:280px;}
+}
+@media(max-width:780px){.account-role-label{font-size:12px;max-width:100%;}.account-role-name{overflow-wrap:anywhere;}}
+html.mobile1512 .account-role-label{max-width:100%;}
+
+</style></head><body><div id="app"></div><div id="modal"></div><link rel="stylesheet" href="styles/security.css"><link rel="stylesheet" href="styles/identity.css"><link rel="stylesheet" href="styles/motion.css"><link rel="stylesheet" href="styles/interface.css"><script src="scripts/dialogs.js" defer></script><script src="scripts/drafts.js" defer></script><script src="scripts/qr.js" defer></script><script src="scripts/security.js" defer></script><script src="scripts/config.js"></script><script src="scripts/pranks.js" defer></script><script src="scripts/support.js" defer></script><script src="scripts/navigation.js" defer></script><script src="scripts/sidebar.js" defer></script><script src="scripts/records.js" defer></script><script src="scripts/integrations.js" defer></script><script src="scripts/app.js?2737e7da5fbb" defer></script><script src="scripts/discord.js?707548200037" defer></script><script src="scripts/motion.js" defer></script><script src="scripts/interface.js" defer></script></body></html>
