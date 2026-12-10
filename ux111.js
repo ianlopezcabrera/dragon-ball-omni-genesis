@@ -193,3 +193,59 @@ function installUX110(){
   if(me&&!preview157&&!document.querySelector('#modal')?.innerHTML)render();
 }
 installUX110();
+
+/* Referencias de las imágenes del catálogo. */
+window.ogImages111=Object.freeze({"vegeta":"catalog-images111/vegeta.jpg","ki-ordinario":"catalog-images111/ki-ordinario.jpg","ki-infinito":"catalog-images111/ki-infinito.jpg","ki-maligno":"catalog-images111/ki-maligno.jpg","ki-legendario":"catalog-images111/ki-legendario.jpg","audicion-mejorada":"catalog-images111/audicion-mejorada.png","arco-electrico-de-ki":"catalog-images111/arco-electrico-de-ki.webp","energia-ilimitada":"catalog-images111/energia-ilimitada.jpg","sentidos-agudizados":"catalog-images111/sentidos-agudizados.jpg","bomba-androide":"catalog-images111/bomba-androide.jpg","clonacion":"catalog-images111/clonacion.jpg","self-sacrificing-attack":"catalog-images111/self-sacrificing-attack.jpg","blaster-devastador":"catalog-images111/blaster-devastador.webp","control-externo-del-ki":"catalog-images111/control-externo-del-ki.jpg","control-interno-del-ki":"catalog-images111/control-interno-del-ki.jpg","control-del-cuerpo":"catalog-images111/control-del-cuerpo.webp","control-perfecto-del-ki":"catalog-images111/control-perfecto-del-ki.jpg","estilo-elite-primera-etapa":"catalog-images111/estilo-elite-primera-etapa.jpg","disciplina-ceresiana-primera-etapa":"catalog-images111/disciplina-ceresiana-primera-etapa.jpg","estilo-tortuga":"catalog-images111/estilo-tortuga.jpg","estilo-grulla":"catalog-images111/estilo-grulla.jpg","estilo-del-lobo":"catalog-images111/estilo-del-lobo.jpg","bojutsu":"catalog-images111/bojutsu.jpg","boxeo":"catalog-images111/boxeo.jpg","karate-kyokushin":"catalog-images111/karate-kyokushin.jpg","makosen":"catalog-images111/makosen.webp","doble-tsuihikidan":"catalog-images111/doble-tsuihikidan.webp","kaikosen":"catalog-images111/kaikosen.webp","barrera-de-energia":"catalog-images111/barrera-de-energia.webp","dispersion-de-bala":"catalog-images111/dispersion-de-bala.webp","super-sokidan":"catalog-images111/super-sokidan.webp","super-dodompa":"catalog-images111/super-dodompa.webp","super-kamehameha":"catalog-images111/super-kamehameha.webp","telequinesis-leve":"catalog-images111/telequinesis-leve.jpg","marengeki":"catalog-images111/marengeki.webp","paralisis-psiquica":"catalog-images111/paralisis-psiquica.jpg","geiser-borrador":"catalog-images111/geiser-borrador.webp","nube-kinton":"catalog-images111/nube-kinton.jpg","baculo-sagrado":"catalog-images111/baculo-sagrado.jpg","dogi-de-la-escuela-tortuga":"catalog-images111/dogi-de-la-escuela-tortuga.jpg","do-gi-del-demonio":"catalog-images111/do-gi-del-demonio.jpg","armadura-de-combate":"catalog-images111/armadura-de-combate.png","esferas-del-dragon-tierra":"catalog-images111/esferas-del-dragon-tierra.webp","baston-metalico":"catalog-images111/baston-metalico.jpg","equipo-agricola":"catalog-images111/equipo-agricola.jpg","invernadero":"catalog-images111/invernadero.jpg","uniforme-de-mesero":"catalog-images111/uniforme-de-mesero.jpg","botiquin":"catalog-images111/botiquin.jpg","el-mas-fuerte":"catalog-images111/el-mas-fuerte.webp","maestro-marcial":"catalog-images111/maestro-marcial.jpg","una-victoria-es-una-victoria":"catalog-images111/una-victoria-es-una-victoria.jpg","artista-marcial":"catalog-images111/artista-marcial.jpg","corazon-roto":"catalog-images111/corazon-roto.jpg","evento-canon":"catalog-images111/evento-canon.jpg","corrupcion":"catalog-images111/corrupcion.jpg","redencion":"catalog-images111/redencion.jpg","mira-tiene-tus-ojos":"catalog-images111/mira-tiene-tus-ojos.webp","lugar-ordinario":"catalog-images111/lugar-ordinario.png","zona-volcanica":"catalog-images111/zona-volcanica.jpg","region-polar":"catalog-images111/region-polar.jpg","kame-house":"catalog-images111/kame-house.png","dojo-de-la-grulla":"catalog-images111/dojo-de-la-grulla.jpg","torre-de-karin":"catalog-images111/torre-de-karin.png","palacio-de-uranai-baba":"catalog-images111/palacio-de-uranai-baba.png","roshi":"catalog-images111/roshi.png","krillin":"catalog-images111/krillin.png","yamcha":"catalog-images111/yamcha.jpg","ten-shin-han":"catalog-images111/ten-shin-han.jpg","chaoz":"catalog-images111/chaoz.jpg","tsuru":"catalog-images111/tsuru.jpg","akkuman":"catalog-images111/akkuman.png","karin":"catalog-images111/karin.png"});
+
+/* Edición de catálogos y recuperación de imágenes. */
+(()=>{'use strict';
+ const q=(s,r=document)=>r.querySelector(s);
+ const groups={
+  tech:['techTier','techSub','techMultiplier','techCooldown','turnKind','upgradeFrom','upgradeMode1513','kiInitial','legendaryException'],
+  learning:['learnHours','unlockTransform','unlockTransform2','unlockVariant2'],
+  item:['equipTrain','equipCombat'],
+  style:['styleStages','stageRequirements','humanInitial'],
+  achievement:['achievementStats','achievementZenis']
+ };
+ const tracked=new WeakMap();
+ function contextual(form){
+  if(!form.elements.namedItem('category')||!form.elements.namedItem('techTier')||!form.elements.namedItem('upgradeFrom'))return;
+  if(tracked.has(form))return;
+  const cat=form.elements.namedItem('category');let advanced=false;
+  const button=document.createElement('button');button.type='button';button.className='ux111patch-advanced';button.textContent='Mostrar campos avanzados';button.setAttribute('aria-expanded','false');
+  const container=q('.edit-body158',form)||form;
+  const first=form.elements.namedItem('techTier')?.closest('.field');if(!first)return;
+  first.before(button);
+  function update(){
+   let selected=cat.selectedOptions[0]?.textContent||'';
+   try{const c=db.categories.find(x=>x.id===cat.value);if(c)selected=c.name;}catch{}
+   const type=selected.toLowerCase();const technique=/técnica/.test(type);const style=/estilo/.test(type);const transform=/transformaci/.test(type);const item=/arma|objeto|cápsula|accesorio|ropa|equipamiento/.test(type);const achievement=/logro/.test(type);
+   const visible={tech:technique,learning:technique||style||transform,item,style,achievement};
+   for(const [group,keys] of Object.entries(groups))for(const key of keys){const field=form.elements.namedItem(key);if(!field||!field.closest)continue;const wrapper=field.closest('.field')||field.closest('label.check');if(!wrapper)continue;
+    const value=field.type==='checkbox'?field.checked:field.multiple?field.selectedOptions.length:field.value;
+    const configured=value!==''&&value!==0&&value!==false&&value!=='0'&&!(key==='upgradeMode1513'&&value==='all');
+    wrapper.classList.toggle('ux111patch-irrelevant',!advanced&&!visible[group]&&!configured);
+   }
+  }
+  tracked.set(form,update);button.addEventListener('click',()=>{advanced=!advanced;button.textContent=advanced?'Ocultar campos no aplicables':'Mostrar campos avanzados';button.setAttribute('aria-expanded',String(advanced));update();});cat.addEventListener('change',update);form.addEventListener('change',update);update();
+ }
+ function installJump(form){
+  const modal=form.closest('.edit-modal158'),dock=q('.save-dock158',form),head=modal&&q('.modalhead',modal);if(!head||!dock||q('.ux111patch-savejump',head))return;
+  const b=document.createElement('button');b.type='button';b.className='ux111patch-savejump';b.textContent='Ir a guardar';b.title='Ir al final del formulario';b.onclick=()=>{form.scrollTop=form.scrollHeight;const target=dock.querySelector('textarea,button[type=submit]');if(target)target.focus({preventScroll:true});};
+  head.insertBefore(b,head.lastElementChild);
+ }
+ const imageSelector='img.pic,img.thumb,.imagefield img,.ux110-race img';
+ const imageKey111=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const tried111=new WeakMap();
+ function rejectedArt(img){return /(?:^|\/)catalog-art111\//i.test(img.getAttribute('src')||'');}
+ function useReal111(img){const key=imageKey111(img.dataset.art111||img.alt);const v=window.ogImages111?.[key];if(!v)return false;const url=new URL(v,document.baseURI).href;if(img.src===url||tried111.get(img)===url)return false;tried111.set(img,url);img.classList.remove('ux111patch-image-failed');img.src=url;return true;}
+ function imageFailed(img){if(!img.matches(imageSelector)||!img.isConnected||!img.getAttribute('src'))return;if(useReal111(img))return;img.classList.add('ux111patch-image-failed');}
+ function removeRejectedArt(img){if(!rejectedArt(img))return false;if(!useReal111(img)){img.classList.add('ux111patch-image-failed');img.removeAttribute('src');}return true;}
+ function imageLoaded(img){if(!img.matches(imageSelector))return;img.classList.remove('ux111patch-image-failed');if(img.nextElementSibling?.classList.contains('ux111patch-image-error'))img.nextElementSibling.remove();}
+ document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)imageFailed(e.target);},true);
+ document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)imageLoaded(e.target);},true);
+ let pending=false;
+ function run(){pending=false;for(const form of document.querySelectorAll('#modal .edit-modal158>form')){installJump(form);contextual(form);}for(const img of document.querySelectorAll(imageSelector)){if(removeRejectedArt(img))continue;if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))imageFailed(img);}}
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(run);}}
+ new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});schedule();
+})();

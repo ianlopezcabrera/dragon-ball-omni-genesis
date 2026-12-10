@@ -13,3 +13,40 @@
 html body select.ux110-native,html body input.ux110-date-original{display:block!important;position:absolute!important;inset:auto!important;width:1px!important;min-width:0!important;max-width:1px!important;height:1px!important;min-height:0!important;max-height:1px!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;overflow:hidden!important;border:0!important;margin:0!important;padding:0!important;clip-path:inset(50%)!important;transform:none!important;}
 html body .ux110-select[hidden],html body form[data-character110] [hidden]{display:none!important;}
 .ux111-race-result{padding:10px 12px;border:1px solid var(--border);border-radius:8px;line-height:1.55;font-weight:600;}.ux111-race-result li{margin:5px 0;}.ux111-user-filters{display:flex;flex-wrap:wrap;gap:8px;}.ux111-user-filters label{flex:1;min-width:130px;}.ux111-user-filters select{display:block!important;min-height:40px;width:100%;font-size:15px;}.ux111-option-meta{display:block;margin-left:auto;color:var(--muted);font-size:12px;max-width:50%;text-align:right;}.ux110-option{flex-wrap:wrap;}.ux110-picker .ux110-option small{white-space:normal;}.ux110-options{align-content:start;}
+
+/* One scroll surface for editable forms. The reason and submit controls stay in normal flow. */
+#modal .modal.edit-modal158>form{display:block!important;flex:1 1 auto;min-height:0;overflow:auto!important;overscroll-behavior:contain;scroll-padding:16px;-webkit-overflow-scrolling:touch;}
+#modal .edit-modal158 .edit-body158{display:block;flex:none!important;min-height:0;max-height:none!important;height:auto!important;overflow:visible!important;padding:16px 20px;}
+#modal .edit-modal158 .save-dock158{position:static!important;inset:auto!important;max-height:none!important;height:auto!important;overflow:visible!important;box-shadow:none!important;padding:12px 20px 20px;}
+#modal .edit-modal158 .save-dock158 .reason158 textarea{min-height:70px!important;height:auto;max-height:none;resize:vertical;}
+#modal .edit-modal158 .modalhead{position:relative!important;flex:0 0 auto;z-index:10;align-items:center;gap:8px;}
+#modal .edit-modal158 .modalhead h2{flex:1 1 auto;min-width:0;margin:0;}
+#modal .edit-modal158 .modalhead .ux111patch-savejump{flex:0 0 auto;font-size:12px;padding:7px 10px;min-height:36px;white-space:nowrap;}
+#settingsform .page-save158,.page-save158,.settings-save092{position:static!important;inset:auto!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;}
+.ux111patch-irrelevant{display:none!important;}
+.ux111patch-advanced{display:inline-flex!important;margin:8px 0 12px;font-size:13px;}
+/* Show the entire illustration. Constrain large images without cropping or stretching. */
+.content .card [data-data$=":image"]{display:flex;align-items:center;justify-content:center;min-width:0;}
+.content .card img.thumb{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;max-height:230px!important;object-fit:contain!important;object-position:center;background:color-mix(in srgb,var(--surface) 85%,#000);border-radius:8px;box-sizing:border-box;}
+#modal .pic,#modal .imagefield img{display:block;width:auto!important;max-width:100%!important;height:auto!important;max-height:min(50dvh,460px)!important;object-fit:contain!important;object-position:center;margin:10px auto 16px;border-radius:8px;}
+.content table img.pic,.content .tablewrap img.pic{display:inline-block;width:116px!important;height:82px!important;max-width:100%;object-fit:contain!important;vertical-align:middle;margin:4px 8px 4px 0;border-radius:6px;}
+.content .pic,.ux110-race img{object-fit:contain!important;object-position:center;max-width:100%;}
+img.ux111patch-image-failed{display:none!important;}
+.ux111patch-image-error{display:block;padding:12px;color:var(--muted);font-size:12px;text-align:center;border:1px dashed var(--border);border-radius:8px;min-width:0;overflow-wrap:anywhere;}
+@media(max-width:780px){
+ #modal .edit-modal158 .edit-body158{padding:12px;}
+ #modal .edit-modal158 .save-dock158{padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px));}
+ #modal .edit-modal158 .modalhead{padding:8px 12px!important;gap:6px;}
+ #modal .edit-modal158 .modalhead h2{font-size:16px;}
+ #modal .edit-modal158 .modalhead .ux111patch-savejump{padding:6px 8px;font-size:11px;}
+ .content .card img.thumb{max-height:210px!important;}
+ #modal .pic,#modal .imagefield img{max-height:42dvh!important;}
+}
+[data-data$=":description"],#modal .datum .block{white-space:pre-line;overflow-wrap:anywhere;}
+
+/* Consistent portrait and landscape framing for mentors and local illustrations. */
+.content .card>img.thumb[data-art111]{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:contain!important;max-height:230px!important;border-radius:8px;margin-bottom:12px;}
+/* Keep the editor inside the actual visible viewport, even with a mobile keyboard. */
+#modal .modalback:has(>.edit-modal158){position:fixed;inset:auto 0 0;top:var(--visible-top1512,0px);height:var(--visible-height1512,100dvh);display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:8px;}
+#modal .modal.edit-modal158{display:flex!important;flex-direction:column!important;min-height:0;max-height:100%!important;max-width:100%;margin:0;box-sizing:border-box;overflow:hidden!important;}
+@media(max-width:780px){#modal .modalback:has(>.edit-modal158){padding:4px;}#modal .modal.edit-modal158{width:100%;max-width:100%;}}
