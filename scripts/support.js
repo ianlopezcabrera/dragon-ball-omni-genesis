@@ -1,6 +1,6 @@
 'use strict';
                                                                                                       
-const supportBuild090='1.1.2';
+const supportBuild090='1.1.3';
 const supportCodes090=new Set(['OG-NET','OG-AUTH','OG-PERM','OG-DB','OG-SYNC','OG-DEP','OG-VAL','OG-LIMIT','OG-SRV','OG-UI','OG-VER','OG-MAINT','OG-MEDIA']);
 const supportRoutes090=new Set(['/login','/register','/action','/state','/presence','/password','/restore','/backup','/sessions159','/switch086','/mfa090','/staff157','/features1513','/features159','/narrative080','/pranks088','/prankClaim088','/notices085','/security1512','/diagnostics060','/lab159','/health','/health/runtime','/health/database','/health/ready','/health/version','/health/edge','/operations090','/testerReport159','/logout']);
 let supportLast090=null, supportQueue090=[], supportAccount090=null, supportCounter090=0, opsDialog090=null,opsOpening090=false;
