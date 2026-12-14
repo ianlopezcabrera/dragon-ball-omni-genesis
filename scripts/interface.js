@@ -79,7 +79,7 @@
 })();
 
                                                                                                
-function setupCharacter110(root){
+function setupCharacter110(root,{extraordinary=false}={}){
   const form=root.querySelector('form');if(!form||form.dataset.character110)return;form.dataset.character110='1';
   const sectionList=[...form.querySelectorAll(':scope > details.card')];if(!sectionList.length)return;
   const label=el=>el?.getAttribute('aria-label')||el?.labels?.[0]?.textContent?.trim()||el?.closest('.field')?.querySelector('label')?.textContent?.trim()||el?.name||'';
@@ -95,10 +95,10 @@ function setupCharacter110(root){
     const selected=primary154(r).find(v=>v.id===variant?.value),other=secondary154(r).find(v=>v.id===secondary?.value),effective=effective154(selected,other);
     const labelField=(select,text)=>{const label=select?.closest('.field')?.querySelector('label');if(label&&label.textContent!==text)label.textContent=text;};
     const setHidden=(select,value)=>{const w=select?.closest('.field');if(w)w.hidden=value;};
-    const primaryRandom=random154(r),secondaryRandom=r.secondaryMode==='random';const primaryOptions=variant?[...variant.options].filter(o=>o.value&&!o.disabled):[],secondaryOptions=secondary?[...secondary.options].filter(o=>!o.disabled):[];
+    const primaryRandom=!extraordinary&&random154(r),secondaryRandom=!extraordinary&&r.secondaryMode==='random';const primaryOptions=variant?[...variant.options].filter(o=>o.value&&!o.disabled):[],secondaryOptions=secondary?[...secondary.options].filter(o=>!o.disabled):[];
     if(raceInput.disabled)raceInput.closest('.field').hidden=true;
-    setHidden(variant,primaryOptions.length===1);labelField(variant,primaryRandom?'Elegir resultado sorteado':'Variante racial');
-    setHidden(secondary,r.secondaryMode==='off'||!secondary154(r).length||secondaryOptions.length<=1);labelField(secondary,secondaryRandom?'Elegir resultado secundario sorteado':'Variante secundaria');
+    if(!extraordinary)setHidden(variant,primaryOptions.length===1);labelField(variant,primaryRandom?'Elegir resultado sorteado':'Variante racial');
+    if(!extraordinary)setHidden(secondary,r.secondaryMode==='off'||!secondary154(r).length||secondaryOptions.length<=1);labelField(secondary,secondaryRandom?'Elegir resultado secundario sorteado':'Variante secundaria');
     for(const id of ['variant-result154','secondary-result083']){const legacy=form.querySelector('#'+id);if(legacy)legacy.hidden=true;}
     const p=el('p',effective?(primaryRandom&&primaryOptions.length>1?'Resultado seleccionado: ':primaryRandom?'Variante asignada: ':'Variante: ')+effective.name+' · '+effective.cap+' puntos iniciales disponibles.':'Selecciona una variante racial.','ux111-race-result');ctx.append(p);
     if(primaryRandom||secondaryRandom){const items=raceReservationResults111(r);if(items.length){const results=el('ul');for(const line of items)results.append(el('li',line));ctx.append(results);}ctx.append(el('p','Los resultados reservados no cambian al cerrar la ficha. Solo se puede elegir si el sistema te ha ofrecido más de un resultado distinto.','ux110-hint'));}
@@ -111,8 +111,8 @@ function setupCharacter110(root){
   for(const s of sectionList){const text=(s.querySelector('summary')?.textContent||'').toLowerCase();const i=s.contains(raceInput)||/general|identidad/.test(text)?0:isStat(s)?2:/habilidades|técnicas|tecnicas|poder|inventario/.test(text)?3:/física|fisica|personal|historia|apariencia/.test(text)?1:4;groups[i].sections.push(s);s.open=true;}
   const all=groups.filter(g=>g.sections.length);const bar=el('nav',null,'ux110-steps');bar.setAttribute('aria-label','Etapas de creación');const steps=el('div',null,'ux110-sheet-steps');form.insertBefore(bar,sectionList[0]);form.insertBefore(steps,sectionList[0]);
   for(const g of all){g.panel=el('section',null,'ux110-step');g.panel.append(el('h3',g.title,'ux110-step-title'));for(const s of g.sections)g.panel.append(s);steps.append(g.panel);}
-  const review=el('section',null,'ux110-step ux110-review');const summary=el('div');review.append(el('h3','Revisión final','ux110-step-title'),el('p','Comprueba los datos antes de enviar la ficha a revisión. Las habilidades otorgadas y las restricciones se validan en el servidor.'),summary);steps.append(review);all.push({title:'Revisión',panel:review});
-  const footer=form.querySelector('.footer'),submit=footer?.querySelector('button[type=submit]');if(!footer||!submit)return;submit.textContent='Enviar ficha a revisión';
+  const review=el('section',null,'ux110-step ux110-review');const summary=el('div');review.append(el('h3','Revisión final','ux110-step-title'),el('p',extraordinary?'Comprueba los datos y las excepciones antes de guardar.':'Comprueba los datos antes de enviar la ficha a revisión. Las habilidades otorgadas y las restricciones se validan en el servidor.'),summary);steps.append(review);all.push({title:'Revisión',panel:review});
+  const footer=form.querySelector('.footer'),submit=footer?.querySelector('button[type=submit]');if(!footer||!submit)return;submit.textContent=extraordinary?'Guardar ficha':'Enviar ficha a revisión';
   let current=0;const back=btn110('Anterior',()=>showStep(current-1)),next=btn110('Continuar',()=>advance(),'primary');footer.insertBefore(back,submit);footer.insertBefore(next,submit);
   function actualVisible(e,panel,includeDisabled=false){if(!panel.contains(e)||(!includeDisabled&&e.disabled)||e.type==='hidden'||['button','submit','file'].includes(e.type))return false;let p=e.parentElement;while(p&&p!==panel){if(p.hidden)return false;p=p.parentElement;}return true;}
   function validate(i){const panel=all[i]?.panel;if(!panel||i===all.length-1)return true;for(const e of form.elements)if(actualVisible(e,panel)&&e.willValidate&&!e.checkValidity()){showStep(i);e.reportValidity();return false;}return true;}
@@ -123,6 +123,7 @@ function setupCharacter110(root){
   let invalidPending=false;form.addEventListener('invalid',e=>{const i=all.findIndex(g=>g.panel.contains(e.target));if(i>=0&&!invalidPending){invalidPending=true;if(i!==current)showStep(i);queueMicrotask(()=>{invalidPending=false;});}},true);form.addEventListener('submit',e=>{if(current!==all.length-1){e.preventDefault();e.stopImmediatePropagation();advance();}},true);
   form.addEventListener('keydown',e=>{if(current!==all.length-1&&e.key==='Enter'&&e.target.matches('input:not([type=button]):not([type=submit])')){e.preventDefault();advance();}});
                                                                                                      
+  if(extraordinary){showStep(0);return;}
   const scope=()=>JSON.stringify([String(window.OMNI_API||location.origin),lab159?'lab:'+labArea159()+':'+prod159?.id+':'+labRole159:'prod:'+me?.id+':'+(me?.created||''),raceInput.value]);
   const key='omni110:sheet:'+scope();const isSame=()=>key==='omni110:sheet:'+scope();const status=el('p','','ux110-hint');const draftBox=el('div',null,'ux110-draft');
   const clear=()=>{try{localStorage.removeItem(key);}catch{}status.textContent='';};const previousClear=form.clearDraft090;form.clearDraft090=()=>{previousClear?.();if(isSame())clear();};
