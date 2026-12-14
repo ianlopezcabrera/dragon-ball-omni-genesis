@@ -90,7 +90,7 @@ function setupCharacter110(root){
   const ctx=el('aside',null,'ux110-race');raceInput.closest('.field')?.after(ctx);
   const extras=form.querySelector('#initial-extras');if(extras){const before=secondary?.closest('.field')||variant?.closest('.field')||ctx;before.after(extras);}
   function updateRace(){const r=race();ctx.replaceChildren();if(!r)return;const title=el('h3',r.name);ctx.append(title);
-    if(r.image&&(/^https?:\/\//i.test(String(r.image))||/^data:image\/(?:png|jpeg|webp|gif);/i.test(String(r.image)))){const img=el('img');img.alt=r.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=String(r.image);ctx.append(img);}
+    if(r.image&&(/^https?:\/\//i.test(String(r.image))||/^data:image\/(?:png|jpeg|webp|gif);/i.test(String(r.image)))){const img=el('img');img.alt=r.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.dataset.art111=r.name;img.src=String(r.image);ctx.append(img);}
     const info=el('details');info.append(el('summary','Características de la raza'),el('p',r.description||'Consulta las reglas raciales del catálogo.','ux110-longtext'));ctx.append(info);
     const selected=primary154(r).find(v=>v.id===variant?.value),other=secondary154(r).find(v=>v.id===secondary?.value),effective=effective154(selected,other);
     const labelField=(select,text)=>{const label=select?.closest('.field')?.querySelector('label');if(label&&label.textContent!==text)label.textContent=text;};
