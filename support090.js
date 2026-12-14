@@ -1,15 +1,21 @@
 'use strict';
 // Support reports never contain raw messages, URL query strings, tokens, form values or stack traces.
-const supportBuild090='0.9';
-const supportCodes090=new Set(['OG-NET','OG-AUTH','OG-PERM','OG-DB','OG-SYNC','OG-VAL','OG-LIMIT','OG-SRV','OG-UI','OG-VER','OG-MAINT','OG-MEDIA']);
+const supportBuild090='0.9.4';
+const supportCodes090=new Set(['OG-NET','OG-AUTH','OG-PERM','OG-DB','OG-SYNC','OG-DEP','OG-VAL','OG-LIMIT','OG-SRV','OG-UI','OG-VER','OG-MAINT','OG-MEDIA']);
 const supportRoutes090=new Set(['/login','/register','/action','/state','/presence','/password','/restore','/backup','/sessions159','/switch086','/mfa090','/staff157','/features1513','/features159','/narrative080','/pranks088','/prankClaim088','/notices085','/security1512','/diagnostics060','/lab159','/health','/health/runtime','/health/database','/health/ready','/health/version','/health/edge','/operations090','/testerReport159','/logout']);
 let supportLast090=null, supportQueue090=[], supportAccount090=null, supportCounter090=0, opsDialog090=null,opsOpening090=false;
+let supportUntil094=0,supportTimer094=0,supportRecent094=new Map();
 function supportSession090(){try{return tokenCloud||null}catch{return null}}
-function supportReset090(){const session=supportSession090(),scope=typeof me!=='undefined'&&me?labScope090():session;if(opsDialog090?.open&&(!originalOwner(me)||me.temporary||preview157||!access080()))opsDialog090.close();if(scope!==supportAccount090){supportQueue090=[];supportLast090=null;supportAccount090=scope;if(opsDialog090?.open)opsDialog090.close();}return session;}
+function supportReset090(){const session=supportSession090(),scope=typeof me!=='undefined'&&me?labScope090():session;if(opsDialog090?.open&&(!originalOwner(me)||me.temporary||preview157||!access080()))opsDialog090.close();if(scope!==supportAccount090){supportQueue090=[];supportLast090=null;supportUntil094=0;supportRecent094.clear();clearTimeout(supportTimer094);supportAccount090=scope;if(opsDialog090?.open)opsDialog090.close();}return session;}
 function supportError090(path,code,status=0,incident=null){
  const session=supportReset090(),route=String(path||'').split('?')[0];
  const safe={code:supportCodes090.has(code)?code:'OG-UI',route:supportRoutes090.has(route)?route:'other',status:Number.isInteger(status)&&status>=0&&status<=599?status:0,incident:typeof incident==='string'&&/^[a-f0-9-]{36}$/i.test(incident)?incident:null,at:new Date().toISOString(),build:supportBuild090,source:incident?'servidor':'navegador'};
- supportLast090=safe;supportButton090();
+ // Expected validation and permission rejections remain in their normal inline UI.
+ if(!['OG-DEP','OG-VAL','OG-PERM','OG-AUTH','OG-LIMIT'].includes(safe.code)){
+  const key=safe.code+'|'+safe.route,at=Date.now();
+  for(const [k,v] of supportRecent094)if(at-v>=60000)supportRecent094.delete(k);
+  if(!supportRecent094.has(key)){supportRecent094.set(key,at);supportLast090=safe;supportUntil094=at+15000;clearTimeout(supportTimer094);supportTimer094=setTimeout(supportButton090,15100);supportButton090();}
+ }
  if(session&&!lab159&&!incident&&(['OG-UI','OG-NET','OG-MEDIA'].includes(safe.code)||safe.code==='OG-VER'&&safe.route==='/health/version')&&safe.route!=='/operations090'){
   const key=safe.code+'|'+safe.route;if(!supportQueue090.some(e=>e.key===key))supportQueue090.push({key,id:++supportCounter090,code:safe.code,route:safe.route});supportQueue090=supportQueue090.slice(-12);
  }
@@ -20,9 +26,11 @@ function supportAck090(batch,session){if(session===supportSession090()){const id
 async function copySupport090(){
  supportReset090();if(!supportLast090)return;
  const report=JSON.stringify(supportLast090,null,2);
- try{await navigator.clipboard.writeText(report);toast('Información básica copiada.');}catch{const d=document.createElement('dialog'),h=document.createElement('h2'),t=document.createElement('textarea'),b=document.createElement('button');h.textContent='Información básica para el Staff';t.value=report;t.readOnly=true;t.rows=12;t.style.width='100%';b.textContent='Cerrar';b.onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.append(h,t,b);document.body.append(d);d.showModal();t.select();}
+ try{await navigator.clipboard.writeText(report);toast('Información básica copiada.');supportDismiss094();}catch{const d=document.createElement('dialog'),h=document.createElement('h2'),t=document.createElement('textarea'),b=document.createElement('button');h.textContent='Información básica para el Staff';t.value=report;t.readOnly=true;t.rows=12;t.style.width='100%';b.textContent='Cerrar';b.onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.append(h,t,b);document.body.append(d);d.showModal();t.select();supportDismiss094();}
 }
-function supportButton090(){let b=document.querySelector('[data-support090]');if(!supportLast090){b?.remove();return;}if(!b){b=document.createElement('button');b.type='button';b.dataset.support090='';b.className='support090-copy';b.textContent='Copiar información del error';b.onclick=()=>copySupport090();document.body.append(b);} }
+function supportDismiss094(){supportUntil094=0;clearTimeout(supportTimer094);supportButton090();}
+function supportButton090(){let b=document.querySelector('[data-support090]');if(!supportLast090||Date.now()>=supportUntil094){b?.remove();return;}if(!b){b=document.createElement('div');b.dataset.support090='';b.className='support090-copy';b.style.display='flex';b.style.alignItems='center';b.style.gap='6px';const copy=document.createElement('button'),close=document.createElement('button');copy.type=close.type='button';copy.textContent='Copiar información del error';copy.onclick=()=>copySupport090();close.textContent='×';close.title='Cerrar aviso';close.setAttribute('aria-label','Cerrar aviso de error');close.onclick=supportDismiss094;b.append(copy,close);document.body.append(b);}}
+
 window.addEventListener('error',e=>{if(e instanceof ErrorEvent)supportError090('other','OG-UI');else if(e.target instanceof HTMLImageElement||e.target instanceof HTMLMediaElement){if(e.target instanceof HTMLImageElement&&e.target.classList.contains('pic'))e.target.hidden=true;supportError090('other','OG-MEDIA');}},true);
 window.addEventListener('unhandledrejection',()=>supportError090('other','OG-UI'));
 function installSupport090(){const oldRender=render;render=function(){const r=oldRender.apply(this,arguments);supportReset090();supportButton090();if(originalOwner(me)&&!me.temporary&&(!lab159||labArea159()==='staff')&&!preview157&&access080()){
