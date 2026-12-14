@@ -1,9 +1,13 @@
 /* Shared layout adjustments, preserving theme variables and the 1.3 visual preferences. */
-.account-inline130,.header-person130{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;vertical-align:middle;line-height:1.4;flex-wrap:nowrap;}
-.account-inline130 .account-name130,.header-name130{min-width:0;overflow-wrap:anywhere;word-break:normal;white-space:normal;}
-.account-inline130 .account-role-label,.header-roles130 .account-role-label{margin:0;flex:0 0 auto;min-width:0;max-width:100%;}.account-inline130>.account-role-label{max-width:min(60%,24ch);}.header-roles130 .account-role-name,.account-inline130 .account-role-name{white-space:normal;overflow-wrap:anywhere;}
+/* Keep each rank badge at its intrinsic width; never size it as a fraction of a short nickname. */
+.account-inline130,.header-person130{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;vertical-align:middle;line-height:1.4;flex-wrap:nowrap;}
+.account-inline130{width:max-content;}
+.account-inline130 .account-name130,.header-name130{min-width:0;flex:0 1 auto;overflow-wrap:anywhere;word-break:normal;white-space:normal;}
+.account-role-label,.account-inline130>.account-role-label,.header-roles130>.account-role-label{width:max-content;max-width:100%;flex:0 0 auto;min-width:0;margin:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;}
+.account-role-label .account-role-name,.header-roles130 .account-role-name,.account-inline130 .account-role-name{white-space:nowrap;overflow-wrap:normal;word-break:normal;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.account-role-label .account-role-icon{flex-shrink:0;}
 .header-identity130{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0;flex:0 1 auto;order:5;}
-.header-person130{gap:7px;flex:1 1 auto;}.header-roles130{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0;max-width:min(48%,26ch);flex:0 0 auto;}.header-name130{flex:1 1 auto;}.header-id130{flex:none;font-variant-numeric:tabular-nums;}
+.header-person130{flex:1 1 auto;}.header-roles130{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0;width:max-content;max-width:100%;flex:0 0 auto;}.header-roles130>.badge{white-space:nowrap;overflow-wrap:normal;word-break:normal;}.header-id130{flex:none;font-variant-numeric:tabular-nums;}
 .profilehead>div{flex:1 1 0;min-width:0;max-width:100%;}.profilehead h1{overflow-wrap:anywhere;margin:0 0 5px;line-height:1.15;}.profilehead>div>p{margin:5px 0 0;}.profilehead .portrait{flex:0 0 auto;align-self:flex-start;}
 .sheet-summary130{display:flex;align-items:flex-start;gap:12px 20px;flex-wrap:wrap;margin-top:12px;min-width:0;max-width:100%;}.sheet-summary130 .god130-potential{flex:0 1 auto;margin:0;min-width:100px;max-width:100%;padding:9px 12px;}.sheet-meta130{display:grid;align-content:center;gap:6px;flex:1 1 190px;min-width:0;max-width:100%;padding:3px 0;font-size:12px;color:var(--muted);}.sheet-author130{display:block;color:var(--text);min-width:0;}.sheet-date130,.sheet-state130{display:block;min-width:0;overflow-wrap:anywhere;}.sheet-state130 .badge{margin:0;}
 /* Header actions wrap independently of the identity group. No clipping or fixed height. */
@@ -44,7 +48,7 @@ html:not(.mobile1512) .top>.critical-alert112{margin-left:auto;}
  .mobile1512 .modal .tablewrap{overflow:visible;}
  .mobile1512 .content .grid>.card[data-filter] .actions button{flex:1 1 110px;}
 }
-@media(max-width:360px){.mobile1512 .profilehead{gap:9px;}.mobile1512 .profilehead .portrait{width:64px;}.sheet-meta130 .account-inline130{gap:4px;}.sheet-meta130 .account-role-label{padding:3px 5px;}}
+@media(max-width:360px){.mobile1512 .profilehead{gap:9px;}.mobile1512 .profilehead .portrait{width:64px;}.sheet-meta130 .account-inline130{gap:4px;}.sheet-meta130 .account-role-label{padding:4px 7px;}}
 @media(max-height:500px){#modal .modal.edit-modal158 .save-dock158{max-height:36dvh;}.mobile1512 .top{position:relative;}}
 #connection-state{top:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;max-width:min(420px,calc(100vw - 24px));font-size:12px!important;padding:7px 10px!important;opacity:1;pointer-events:none;}
 .mobile1512 #connection-state{bottom:calc(78px + env(safe-area-inset-bottom))!important;}
