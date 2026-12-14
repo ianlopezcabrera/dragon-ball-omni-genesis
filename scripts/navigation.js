@@ -1,5 +1,5 @@
 'use strict';
-// 0.9 corrective patch. Shared catalogue for navigation and discovery; no extra network reads.
+                                                                                               
 const patchNormal090=v=>String(v||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
 const patchButton090=(text,action,args=[])=>`<button type="button" data-patch090="${E(action)}" data-patch-args090="${E(JSON.stringify(args))}">${E(text)}</button>`;
 const patchStaff090=()=>!!db.features1513?.staff;
@@ -9,7 +9,7 @@ const labServicePaths090=new Set(['/mfa090','/sessions159','/password','/backup'
 const labScope090=()=>JSON.stringify([tokenCloud,!!lab159,lab159?labArea159():'',lab159?labRole159:'',me?.id]);
 const labRestricted090=()=>lab159&&labArea159()==='tester';
 const patchToolsAllowed090=()=>!!me&&!me.temporary&&!preview157&&access080()&&!(lab159&&db.features159?.labBlocked);
-// The same destination catalogue supplies the pages, finder and fallback shortcuts.
+                                                                                    
 function patchToolGroups090(){
  if(!patchToolsAllowed090())return [];
  const f=db.features1513||{},write=can1513(),owner=originalOwner(me),groups=[];
@@ -38,7 +38,7 @@ function patchPageGroups090(){
   const head=content.querySelector(':scope > .head');if(head)head.after(card);else content.prepend(card);
  }
  if(view==='users'&&canManageMfa090())for(const el of content.querySelectorAll('button[data-act="userDetail"]')){try{const [id]=JSON.parse(el.dataset.args||'[]');if(db.users.some(x=>x.id===id)&&!el.parentElement.querySelector('[data-patch090="mfaAccount"]'))el.insertAdjacentHTML('afterend',patchButton090('2FA','mfaAccount',[id]));}catch{}}
- // Retain original handler buttons for internal dispatch; do not expose duplicate navigation.
+                                                                                              
  for(const [selector,module] of [['[data-pranks088]','settings'],['[data-visual088]','settings'],['[data-technical087]','data'],['[data-ops090]','data']]){const n=$('.side')?.querySelector(selector);if(n)n.classList.toggle('patch-routed090',patchModuleVisible090(module));}
 }
 function patchToolsPanel090(){
@@ -49,7 +49,7 @@ function patchToolsPanel090(){
  show('Herramientas',`<div class="patch-tools090"><p class="muted">Accesos a apartados y utilidades transversales. Las funciones de gestión están en su apartado correspondiente.</p>${patchButton090('Buscar función','finder')}${html}</div>`);
 }
 function patchModuleVisible090(k){if(labRestricted090()&&['logs','data','backups','bugs'].includes(k))return false;return k==='profile'||allow(k)&&(['sheets','training','users'].includes(k)||dataAllowed(k,'content'));}
-// Operations that require a selected record go to the corresponding module instead of inventing an ID.
+                                                                                                       
 const patchLabBlocked090=new Set(['restore','backup','dataEdit','orphanDelete','deleteLogs','bugApprove','bugStatus','bugDelete']);
 const patchLabPrivate090=new Set(['logs','data','backups','bugs']);
 function patchSearchRows090(){
@@ -66,7 +66,7 @@ function patchSearchRows090(){
    if(labRestricted090()&&patchLabBlocked090.has(act))continue;
    if(!faqActionAllowed(k,act)||['inviteEdit','inviteView','inviteToggle','inviteDelete'].includes(act)&&!patchDirection090())continue;
    if(k==='settings'&&['inviteEdit','inviteView','inviteToggle','inviteDelete'].includes(act)&&patchModuleVisible090('users')){nav(label,'users','Usuarios / Invitaciones',act+' '+perm,'Invitaciones');continue;}
-   // Owner, roles and delegated permissions are checked again by the real control at destination.
+                                                                                                  
    nav(label,k,g+' / '+n,act+' '+perm);
   }
   if(k==='catalogs'||k==='shop'||k==='pages'||k==='announcements')for(const c of db.categories.filter(c=>c.module===k))nav(c.name,k,g+' / '+n,'categoría catálogo');
@@ -86,8 +86,8 @@ function patchSearchRows090(){
  if(patchModuleVisible090('users'))for(const [label,words] of [['Filtros y columnas de usuarios','rango estado presencia id'],['Exportar usuarios CSV','descargar tabla'],['Detalles de cuenta','dispositivos historial sanciones presencia tiempo online'],['Acciones masivas','habilitar deshabilitar roles']])nav(label,'users','Usuarios',words);
  if(patchModuleVisible090('sheets'))for(const [label,words] of [['Desarrollo narrativo','relaciones galería títulos logros afiliaciones'],['Historial y versiones de ficha','cambios restaurar versiones'],['Inventario del personaje','objetos técnicas habilidades']])nav(label,'sheets','Fichas',words);
  if(patchRealOwner090())for(const [label,words] of [['Comprobar servicios','edge runtime versión ready database cloudflare github firebase laliga conexión latencia'],['Rendimiento del Worker','peticiones fallos transporte'],['Alertas privadas de autenticación','intentos fallidos origen'],['Registro técnico','errores código og incidencia'],['Seguimiento de incidencias','reportes agrupar responsable prioridad estado'],['Copias operativas del Worker','exportar comprobar restaurar copia cifrada']])add(label,'Diagnóstico e incidencias',patchButton090('Abrir','operations',[label]),words);
- // Record-independent controls currently rendered, including custom labels and extensions.
- // Do not index record text, hidden controls, IDs, field values or hidden dialogs.
+                                                                                           
+                                                                                   
  const current=document.querySelector('#app .content');
  if(current&&patchModuleVisible090(view))for(const b of current.querySelectorAll('button[data-act],button[data-ui1513],button[data-nav159],button[data-staff157]')){
   if(b.disabled||b.hidden||b.closest('[hidden],.context-help087')||b.matches('[aria-hidden=true]'))continue;
@@ -141,7 +141,7 @@ const patchHelp090={
 function installPatch090(){
  tools159=patchToolsPanel090;
  const baseUsers=usersPage;usersPage=function(){return baseUsers.apply(this,arguments)+(allow('settings')&&patchModuleVisible090('users')?invitationPanel():'');};
- // Legacy saved shortcuts are retained as navigation, not a second administration panel.
+                                                                                         
  config013=function(){if(!originalOwner(me)||!can1513())return;show('Configuración administrativa',`<p>La gestión se encuentra ahora en sus apartados correspondientes.</p><div class="patch-tools-grid090">${patchButton090('Usuarios','navigate',['users','Seguridad de cuentas'])}${patchButton090('Roles y permisos','navigate',['roles','Gestión de permisos'])}${patchButton090('Configuración','navigate',['settings','Ajustes adicionales'])}</div>`);};
  const baseRender=render;render=function(){const result=baseRender.apply(this,arguments);patchPageGroups090();if(patchToolsAllowed090()){const bar=$('.top .actions')||$('.mobile-account1512');if(bar&&!bar.querySelector('[data-nav159=updates],[data-ui1513=updates]'))bar.insertAdjacentHTML('beforeend',button159('Historial de actualizaciones','updates'));const side=$('.side'),anchor=side?.querySelector('[data-nav=profile]');if(side&&!side.querySelector('[data-history090]')){const b=document.createElement('button');b.type='button';b.className='nav';b.dataset.history090='';b.innerHTML='<span class="notice-nav-label155">'+icon080('logs')+'Historial de actualizaciones</span>';b.onclick=()=>{if(mobileQuery1512.matches)mobileClose1512();updates159();};if(anchor)anchor.after(b);else side.append(b);}}return result;};
  const detail=handlers.userDetail;handlers.userDetail=function(id){const result=detail.apply(this,arguments);if(canManageMfa090()&&db.users.some(x=>x.id===id)&&!directoryBlocked086(db.users.find(x=>x.id===id))){const form=$('#modal .modal form');if(form&&$('#modal .modalhead h2')?.textContent===db.users.find(x=>x.id===id).name&&!form.querySelector('[data-patch090="mfaAccount"]')){const card=document.createElement('section');card.className='card';card.innerHTML='<h3>Autenticación en dos pasos</h3><p class="muted">Consulta su estado o restablece el autenticador de esta cuenta.</p>'+patchButton090('Gestionar 2FA','mfaAccount',[id]);form.insertBefore(card,form.querySelector(':scope > .footer')||null);}}return result;};

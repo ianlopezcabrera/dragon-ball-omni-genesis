@@ -1,4 +1,4 @@
-/* Omni Genesis 0.9.3: account-scoped sidebar layout. No permission grants. */
+                                                                              
 function sidebarDefaults093(){return {groups:[],order:[],hiddenGroups:[],hiddenItems:[]};}
 function sidebarConfig093(){return db.features159?.sidebar093||sidebarDefaults093();}
 function sidebarSort093(rows,ids){const ranks=new Map((ids||[]).map((id,i)=>[id,i]));return rows.slice().sort((a,b)=>(ranks.get(a[0])??1e9)-(ranks.get(b[0])??1e9));}

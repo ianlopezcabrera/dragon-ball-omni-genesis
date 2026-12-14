@@ -1,4 +1,4 @@
-/* Omni Genesis 0.9.2 | Effects engine + isolated motion laboratory. No network or storage. */
+                                                                                              
 (()=>{'use strict';
  if(window.__omniMotion092Loaded)return;window.__omniMotion092Loaded=true;
  const html=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');

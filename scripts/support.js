@@ -1,5 +1,5 @@
 'use strict';
-// Support reports never contain raw messages, URL query strings, tokens, form values or stack traces.
+                                                                                                      
 const supportBuild090='1.1.1';
 const supportCodes090=new Set(['OG-NET','OG-AUTH','OG-PERM','OG-DB','OG-SYNC','OG-DEP','OG-VAL','OG-LIMIT','OG-SRV','OG-UI','OG-VER','OG-MAINT','OG-MEDIA']);
 const supportRoutes090=new Set(['/login','/register','/action','/state','/presence','/password','/restore','/backup','/sessions159','/switch086','/mfa090','/staff157','/features1513','/features159','/narrative080','/pranks088','/prankClaim088','/notices085','/security1512','/diagnostics060','/lab159','/health','/health/runtime','/health/database','/health/ready','/health/version','/health/edge','/operations090','/testerReport159','/logout']);
@@ -10,7 +10,7 @@ function supportReset090(){const session=supportSession090(),scope=typeof me!=='
 function supportError090(path,code,status=0,incident=null){
  const session=supportReset090(),route=String(path||'').split('?')[0];
  const safe={code:supportCodes090.has(code)?code:'OG-UI',route:supportRoutes090.has(route)?route:'other',status:Number.isInteger(status)&&status>=0&&status<=599?status:0,incident:typeof incident==='string'&&/^[a-f0-9-]{36}$/i.test(incident)?incident:null,at:new Date().toISOString(),build:supportBuild090,source:incident?'servidor':'navegador'};
- // Expected validation and permission rejections remain in their normal inline UI.
+                                                                                   
  if(!['OG-DEP','OG-VAL','OG-PERM','OG-AUTH','OG-LIMIT'].includes(safe.code)){
   const key=safe.code+'|'+safe.route,at=Date.now();
   for(const [k,v] of supportRecent094)if(at-v>=60000)supportRecent094.delete(k);

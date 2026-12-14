@@ -1,4 +1,4 @@
-/* Private Owner controls for the Cloudflare command bridge. */
+                                                               
 const bridgeLabels095={catalogs:'Catálogo (técnicas, transformaciones, etc.)',shop:'Tienda',raceDefinitions:'Razas',methods:'Métodos de entrenamiento',locations:'Lugares de entrenamiento',teachers:'Maestros',activities:'Actividades',rules:'Reglas del rol'};
 const bridgeStatusLabels095={ok:'Completada',error:'Rechazada / error',started:'En curso',uncertain:'Resultado incierto',approval_required:'Pendiente de confirmación',cancelled:'Cancelada',partial:'Parcial'};
 const bridgeOpsLabels095={ping:'Comprobación de conexión',list:'Listado',form:'Consulta de formulario',edit:'Crear / editar',dependencies:'Dependencias',delete:'Eliminar',audit:'Auditoría',forms:'Formularios masivos',editBatch:'Edición / creación masiva',dependenciesBatch:'Dependencias masivas',deleteBatch:'Eliminación masiva'};
