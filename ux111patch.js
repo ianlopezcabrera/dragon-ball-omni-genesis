@@ -35,9 +35,12 @@
   head.insertBefore(b,head.lastElementChild);
  }
  const imageSelector='img.pic,img.thumb,.imagefield img,.ux110-race img';
- const rejectedArt=img=>{try{const u=new URL(img.getAttribute('src')||'',document.baseURI);return u.hostname==='ianlopezcabrera.github.io'&&u.pathname.startsWith('/dragon-ball-omni-genesis/catalog-art111/');}catch{return false;}};
- function imageFailed(img){if(!img.matches(imageSelector)||!img.isConnected||img.classList.contains('ux111patch-image-failed')||!img.getAttribute('src'))return;img.classList.add('ux111patch-image-failed');}
- function removeRejectedArt(img){if(!rejectedArt(img))return false;img.classList.add('ux111patch-image-failed');img.removeAttribute('src');return true;}
+ const imageKey111=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const tried111=new WeakMap();
+ function rejectedArt(img){return /(?:^|\/)catalog-art111\//i.test(img.getAttribute('src')||'');}
+ function useReal111(img){const key=imageKey111(img.dataset.art111||img.alt);const v=window.ogImages111?.[key];if(!v)return false;const url=new URL(v,document.baseURI).href;if(img.src===url||tried111.get(img)===url)return false;tried111.set(img,url);img.classList.remove('ux111patch-image-failed');img.src=url;return true;}
+ function imageFailed(img){if(!img.matches(imageSelector)||!img.isConnected||!img.getAttribute('src'))return;if(useReal111(img))return;img.classList.add('ux111patch-image-failed');}
+ function removeRejectedArt(img){if(!rejectedArt(img))return false;if(!useReal111(img)){img.classList.add('ux111patch-image-failed');img.removeAttribute('src');}return true;}
  function imageLoaded(img){if(!img.matches(imageSelector))return;img.classList.remove('ux111patch-image-failed');if(img.nextElementSibling?.classList.contains('ux111patch-image-error'))img.nextElementSibling.remove();}
  document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)imageFailed(e.target);},true);
  document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)imageLoaded(e.target);},true);
