@@ -1,0 +1,29 @@
+/* Compact, responsive audit records and accessible context help. */
+.logs122 .log122-sub{display:block;margin-top:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-size:.78rem}
+.logs122 td{vertical-align:top;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.logs122 .log122-action{font-weight:600;display:inline}
+.logs122 .log122-type{display:inline-block;font-size:.79rem;line-height:1.35;border:1px solid var(--border);border-radius:6px;padding:3px 7px;background:var(--surface);color:var(--text);max-width:100%}
+.logs122 .log122-private{font-size:.72rem;margin-left:4px;color:var(--muted);white-space:nowrap}
+.logs122 .log122-reason{white-space:pre-wrap;overflow-wrap:anywhere;display:block;max-width:38ch}
+.logs122 td:last-child .actions{gap:5px;flex-wrap:wrap}
+.logs122 .logsel{accent-color:var(--accent);min-width:16px;min-height:16px}
+.audit-row>div,.audit-value,.audit-value dd{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.audit-value pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.context-help-pop087{margin:0;right:auto;bottom:auto;overflow-wrap:anywhere}
+.context-help-pop087 p{white-space:pre-wrap}
+[data-legal-required112]{border-left:3px solid var(--accent);overflow-wrap:anywhere}
+@media (max-width:780px){
+ .logs122 .tablewrap{overflow:visible}
+ .logs122 table,.logs122 tbody,.logs122 tr,.logs122 td{min-width:0;max-width:100%}
+ .logs122 tr{padding:10px 12px;margin:0 0 10px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+ .logs122 td{padding:5px 0!important;gap:7px;line-height:1.4;overflow-wrap:anywhere}
+ .logs122 td::before{font-size:.74rem;min-width:0;max-width:36%;color:var(--muted)}
+ .logs122 .log122-reason{max-width:100%}
+ .logs122 td:last-child .actions{width:100%;justify-content:flex-end}
+ .logs122 td:last-child button{min-height:40px}
+ .audit-row{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+ .context-help087{width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important;flex-basis:34px!important}
+ .context-help-head087 button{min-height:40px;min-width:40px}
+ .support090-copy{max-width:calc(100vw - 24px);bottom:max(12px,env(safe-area-inset-bottom))!important;right:12px!important;left:auto!important;flex-wrap:wrap}
+ .support090-copy button{white-space:normal;overflow-wrap:anywhere;min-height:40px}
+}

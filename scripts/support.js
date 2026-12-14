@@ -1,8 +1,8 @@
 'use strict';
                                                                                                       
-const supportBuild090='1.1.4';
-const supportCodes090=new Set(['OG-NET','OG-AUTH','OG-PERM','OG-DB','OG-SYNC','OG-DEP','OG-VAL','OG-LIMIT','OG-SRV','OG-UI','OG-VER','OG-MAINT','OG-MEDIA']);
-const supportRoutes090=new Set(['/login','/register','/action','/state','/presence','/password','/restore','/backup','/sessions159','/switch086','/mfa090','/staff157','/features1513','/features159','/narrative080','/pranks088','/prankClaim088','/notices085','/security1512','/diagnostics060','/lab159','/health','/health/runtime','/health/database','/health/ready','/health/version','/health/edge','/operations090','/testerReport159','/logout']);
+const supportBuild090='1.3';
+const supportCodes090=new Set(['OG-NET','OG-AUTH','OG-PERM','OG-DB','OG-SYNC','OG-DEP','OG-VAL','OG-LIMIT','OG-SRV','OG-UI','OG-VER','OG-MAINT','OG-MEDIA','OG-LEGAL','OG-DISCORD']);
+const supportRoutes090=new Set(['/login','/register','/action','/state','/presence','/password','/restore','/backup','/sessions159','/switch086','/mfa090','/staff157','/features1513','/features159','/narrative080','/pranks088','/prankClaim088','/notices085','/security1512','/diagnostics060','/lab159','/health','/health/runtime','/health/database','/health/ready','/health/version','/health/edge','/operations090','/testerReport159','/logout','/legal112','/legal112/public','/discord100','/critical120/socket','/critical120/warning','/critical120/prank']);
 let supportLast090=null, supportQueue090=[], supportAccount090=null, supportCounter090=0, opsDialog090=null,opsOpening090=false;
 let supportUntil094=0,supportTimer094=0,supportRecent094=new Map();
 function supportSession090(){try{return tokenCloud||null}catch{return null}}
@@ -11,7 +11,7 @@ function supportError090(path,code,status=0,incident=null){
  const session=supportReset090(),route=String(path||'').split('?')[0];
  const safe={code:supportCodes090.has(code)?code:'OG-UI',route:supportRoutes090.has(route)?route:'other',status:Number.isInteger(status)&&status>=0&&status<=599?status:0,incident:typeof incident==='string'&&/^[a-f0-9-]{36}$/i.test(incident)?incident:null,at:new Date().toISOString(),build:supportBuild090,source:incident?'servidor':'navegador'};
                                                                                    
- if(!['OG-DEP','OG-VAL','OG-PERM','OG-AUTH','OG-LIMIT'].includes(safe.code)){
+ if(!['OG-DEP','OG-VAL','OG-PERM','OG-AUTH','OG-LIMIT','OG-LEGAL'].includes(safe.code)){
   const key=safe.code+'|'+safe.route,at=Date.now();
   for(const [k,v] of supportRecent094)if(at-v>=60000)supportRecent094.delete(k);
   if(!supportRecent094.has(key)){supportRecent094.set(key,at);supportLast090=safe;supportUntil094=at+15000;clearTimeout(supportTimer094);supportTimer094=setTimeout(supportButton090,15100);supportButton090();}
@@ -32,7 +32,7 @@ function supportDismiss094(){supportUntil094=0;clearTimeout(supportTimer094);sup
 function supportButton090(){let b=document.querySelector('[data-support090]');if(!supportLast090||Date.now()>=supportUntil094){b?.remove();return;}if(!b){b=document.createElement('div');b.dataset.support090='';b.className='support090-copy';b.style.display='flex';b.style.alignItems='center';b.style.gap='6px';const copy=document.createElement('button'),close=document.createElement('button');copy.type=close.type='button';copy.textContent='Copiar información del error';copy.onclick=()=>copySupport090();close.textContent='×';close.title='Cerrar aviso';close.setAttribute('aria-label','Cerrar aviso de error');close.onclick=supportDismiss094;b.append(copy,close);document.body.append(b);}}
 
 window.addEventListener('error',e=>{if(e instanceof ErrorEvent)supportError090('other','OG-UI');else if(e.target instanceof HTMLImageElement||e.target instanceof HTMLMediaElement){if(e.target instanceof HTMLImageElement&&e.target.classList.contains('pic'))e.target.hidden=true;supportError090('other','OG-MEDIA');}},true);
-window.addEventListener('unhandledrejection',()=>supportError090('other','OG-UI'));
+window.addEventListener('unhandledrejection',e=>{if(e.reason?.reported090||e.reason?.status>=400&&e.reason.status<500)return;supportError090('other','OG-UI');});
 function installSupport090(){const oldRender=render;render=function(){const r=oldRender.apply(this,arguments);supportReset090();supportButton090();if(originalOwner(me)&&!me.temporary&&(!lab159||labArea159()==='staff')&&!preview157&&access080()){
  const side=document.querySelector('.side'),anchor=side?.querySelector('[data-nav="profile"]');if(anchor&&!side.querySelector('[data-ops090]')){const b=document.createElement('button');b.type='button';b.className='nav';b.dataset.ops090='';b.innerHTML='<span class="notice-nav-label155">'+icon080('inspect')+'Diagnóstico e incidencias</span>';b.onclick=()=>{if(mobileQuery1512.matches)mobileClose1512();openOperations090().catch(notifyError);};anchor.after(b);}}
  return r;};const oldAuth=auth;auth=function(){const r=oldAuth.apply(this,arguments);supportReset090();supportButton090();return r;};}
