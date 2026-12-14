@@ -1,0 +1,9 @@
+/* Keep both controls usable without shifting the rest of the interface. */
+#app .pagination1221{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);align-items:center;gap:8px;justify-content:stretch;box-sizing:border-box;padding:8px 0;max-width:100%;min-width:0;overflow-anchor:none}
+#app .pagination1221 button{min-width:94px;min-height:36px;margin:0;white-space:nowrap;overflow-wrap:normal;flex:none}
+#app .pagination1221 button:disabled{opacity:.5;cursor:default}
+#app .pagination1221 [data-page-counter1221]{display:block;text-align:center;line-height:1.35;min-width:0;overflow-wrap:anywhere;order:0;font-variant-numeric:tabular-nums}
+#app .pagination1221 [data-page-counter1221]:focus{outline:none}
+#app .pagination1221[data-pagination-top1221]{margin-top:5px;margin-bottom:4px}
+#app .tablewrap[data-pagination1221],#app #users-table1513{overflow-anchor:none}
+@media(max-width:600px){#app .pagination1221{gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#app .pagination1221 [data-page-counter1221]{grid-column:1/-1;grid-row:1;order:0;font-size:12px}#app .pagination1221 button{min-width:0;width:100%;min-height:44px;grid-row:2;white-space:normal}#app .pagination1221 [data-page-step1221="-1"]{grid-column:1}#app .pagination1221 [data-page-step1221="1"]{grid-column:2}}
