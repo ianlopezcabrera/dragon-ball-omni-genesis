@@ -11,7 +11,7 @@
  const reviewState=k=>(db.states[k]||[]).find(s=>!s.effect&&s.id!=='corrections120-'+k&&stateName(s)==='en revision');
  const pendingState=k=>(db.states[k]||[]).find(s=>!s.effect&&stateName(s)==='pendiente')||(db.states[k]||[]).find(s=>!s.effect&&s.id===db.settings.initialStates?.[k]&&s.id!==reviewState(k)?.id&&s.id!=='corrections120-'+k)||(db.states[k]||[]).find(s=>!s.effect&&s.id!==reviewState(k)?.id&&s.id!=='corrections120-'+k);
  const write=()=>!preview157&&!viewMode()&&canWrite080();
- const canReview=(k,r)=>!!r&&staff()&&allow(k,'review')&&dataAllowed(k,'status')&&controlAllowed('review',[k,r.id])&&(!r.activity154||allow('training','manage'))&&(senior()||!mine(r)&&!(k==='training'&&record('sheets',r.sheet)?.owner===me.id));
+ const canReview=(k,r)=>!!r&&staff()&&allow(k,'review')&&dataAllowed(k,'status')&&controlAllowed('review',[k,r.id])&&(!r.activity154||allow('training','manage')||me.roles?.includes('verifier'))&&(senior()||!mine(r)&&!(k==='training'&&record('sheets',r.sheet)?.owner===me.id));
  const btn120=(label,action,k,id,extra='',cls='')=>`<button type="button" class="${E(cls)}" data-review120="${E(action)}" data-review-module120="${E(k)}" data-review-id120="${E(id)}" data-review-extra120="${E(extra)}">${E(label)}</button>`;
  const title=k=>({sheets:'ficha',races:'raza',training:'informe'}[k]||'registro');
  const items=r=>(r.review120?.items||[]).filter(i=>!i.removedAt);
