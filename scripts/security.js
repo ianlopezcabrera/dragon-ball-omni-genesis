@@ -40,7 +40,7 @@ function setupMfa130(data,username,send){
  });
 }
 
-async function login090(register,credentials,form){
+async function login090(register,credentials,form){if(register&&String(credentials.username??'').trim().length>24)throw Error('El nombre de usuario admite hasta 24 caracteres.');
   const send=extra=>rpc('/login',{...credentials,...extra});
   let r=await (register?rpc('/register',credentials):send({}));
   if(r.mfa==='registered')r=await send({});
