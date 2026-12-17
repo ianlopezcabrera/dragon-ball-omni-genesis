@@ -77,7 +77,7 @@ function updateStats(){if(!points)return;const v=effective(),total=statControls.
  /* godPotential1258 */
  function potentialEditor1258(id,choice){if(!active()||!can()||record('sheets',id)?.owner!==me.id)return toast('Selecciona uno de tus personajes.');return sheetEditor(id,false,choice); }
  const originalPotential1258=potentialPick;
- potentialPick=function(id,choice){if(active()&&can()&&record('sheets',id)?.owner===me.id)return potentialEditor1258(id,choice);return originalPotential1258.apply(this,arguments);};
+ potentialPick=function(id,choice){if(active()&&can()&&record('sheets',id)?.owner===me.id&&!record('sheets',id)?.initialPotentialPending1254)return potentialEditor1258(id,choice);return originalPotential1258.apply(this,arguments);};
  function spinEditor(id){if(!active()||record('sheets',id)?.owner!==me.id)return toast('Selecciona uno de tus personajes.');const m=modal('Elegir resultado de Spin','Selecciona un premio existente del Spin. Se entrega directamente, sin consumir zenis ni créditos; no es una tirada aleatoria.');const prize=select(m.body,'Resultado',opts(db.records.spin)),qty=input(m.body,'Cantidad',1,'number');prize.onchange=()=>{qty.value=record('spin',prize.value)?.qty||1;};prize.onchange();submit(m,()=>({act:'spinPick',id,spin:prize.value,qty:Number(qty.value)}));}
  function paint(refresh=true){syncSession();let root=document.querySelector('#app .top .actions')||document.querySelector('#app .mobile-account1512');if(!root)return;root.querySelectorAll('[data-god130]').forEach(x=>x.remove());if(!can())return;if(refresh&&!checked&&!busy&&session)void readStatus();let on=active(),t=button('GodMode: '+(checked?(on?'Activo':'Inactivo'):(busy?'Comprobando…':'Consultar estado')),toggle,on?'god130-active':'mode-toggle');t.dataset.god130='toggle';t.setAttribute('aria-pressed',String(on));t.disabled=busy;root.prepend(t);refreshContexts124();}
  const oldRender=render;render=function(){const r=oldRender.apply(this,arguments);paint();return r;};
@@ -89,3 +89,5 @@ function updateStats(){if(!points)return;const v=effective(),total=statControls.
  // The server stores the toggle in the authenticated session; reload recovers it without storing the grant in the browser.
  paint();
 })();
+
+/* release1254 godUI */
