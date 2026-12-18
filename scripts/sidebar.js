@@ -8,10 +8,10 @@ function sidebarMenu093(config=sidebarConfig093()){
 }
 function sidebarVisible093(g,k,config=sidebarConfig093()){return !(config.hiddenGroups||[]).includes(g)&&!(config.hiddenItems||[]).includes(k);}
 function sidebarEntries093(config=sidebarDefaults093()){
- return sidebarMenu093(config).map(([g,items])=>[g,items.filter(([k])=>allow(k)&&!(['ranking','draws'].includes(k)&&items.some(([q])=>q===pairedModule(k)&&allow(q))))]).filter(([,items])=>items.length);
+ return sidebarMenu093(config).map(([g,items])=>[g,items.filter(([k])=>allow(k)&&!(['ranking','draws','sagas'].includes(k)&&items.some(([q])=>q===pairedModule(k)&&allow(q))))]).filter(([,items])=>items.length);
 }
 function sidebarInitialView093(){return sidebarEntries093(sidebarConfig093()).flatMap(([g,rows])=>rows.filter(([k])=>sidebarVisible093(g,k))).find(()=>true)?.[0]||'profile';}
-function sidebarShortcutVisible093(k){const row=(db.menu||[]).find(([,items])=>items.some(([id])=>id===k));if(!row)return true;const [g,items]=row;const primary=['ranking','draws'].includes(k)&&items.some(([id])=>id===pairedModule(k)&&allow(id))?pairedModule(k):k;return sidebarVisible093(g,primary);}
+function sidebarShortcutVisible093(k){const row=(db.menu||[]).find(([,items])=>items.some(([id])=>id===k));if(!row)return true;const [g,items]=row;const primary=['ranking','draws','sagas'].includes(k)&&items.some(([id])=>id===pairedModule(k)&&allow(id))?pairedModule(k):k;return sidebarVisible093(g,primary);}
 function sidebarOpen093(){
  if(!me||me.temporary||preview157||!access080())return;
  let config=JSON.parse(JSON.stringify(sidebarConfig093()));let groups=sidebarEntries093(config).map(([g,rows])=>({g,rows:rows.map(([k,n])=>({k,n}))}));
@@ -28,3 +28,5 @@ function sidebarOpen093(){
  function paint(){editor.replaceChildren();groups.forEach(({g,rows},gi)=>{const card=document.createElement('section');card.className='card';const head=document.createElement('div');head.className='row';head.append(textEl('b',g));const ctrl=document.createElement('div');ctrl.className='actions';ctrl.append(button('↑',()=>{move(groups,gi,gi-1);paint();},gi===0),button('↓',()=>{move(groups,gi,gi+1);paint();},gi===groups.length-1),check('Mostrar categoría',!hiddenGroups.has(g),on=>{resetDefault=false;if(on)hiddenGroups.delete(g);else hiddenGroups.add(g);paint();}));head.append(ctrl);card.append(head);draggable(head,'group',gi);rows.forEach(({k,n},ii)=>{const row=document.createElement('div');row.className='row sub';const label=check(n,!hiddenItems.has(k),on=>{resetDefault=false;if(on)hiddenItems.delete(k);else hiddenItems.add(k);paintPreview();});const tools=document.createElement('div');tools.className='actions';tools.append(button('↑',()=>{move(rows,ii,ii-1);paint();},ii===0),button('↓',()=>{move(rows,ii,ii+1);paint();},ii===rows.length-1));row.append(label,tools);card.append(row);draggable(row,'item',gi,ii);});editor.append(card);});if(!groups.length)editor.append(textEl('p','No hay apartados disponibles para personalizar.','muted'));paintPreview();}
  reset.addEventListener('click',()=>{groups=sidebarEntries093().map(([g,rows])=>({g,rows:rows.map(([k,n])=>({k,n}))}));hiddenGroups.clear();hiddenItems.clear();resetDefault=true;paint();});paint();
 }
+
+/* omni-release-1.2.5.5 */
