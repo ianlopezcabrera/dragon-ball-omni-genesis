@@ -143,3 +143,7 @@ html[data-cards080="list"] .org-cover1255 {display:none}
  .org-rank-note1255 {display:none}
 }
 @media(max-width:360px){.org-list-title1255,.org-detail-head1255 {flex-wrap:wrap}.org-name1255,.org-detail-name1255 {flex-basis:calc(100% - 64px)}.org-status1255 {margin-left:62px}.org-facts1255 {grid-template-columns:1fr}}
+
+/* Ayuda contextual nativa en los campos de organización. */
+.org-form1255 [data-org-custom-type1255][hidden] {display:none!important}
+.org-role-edit-row1255 label [data-org-role-help1255] {display:flex;align-items:center;gap:6px}
