@@ -1,0 +1,145 @@
+/* Organización: usa la paleta y tipografía configuradas en Omni Genesis. */
+.org-directory1255,.org-detail1255,.org-form1255,.org-inbox1255 {min-width:0; color:var(--text); overflow-wrap:anywhere}
+.org-directory1255 {display:grid;gap:16px}
+.org-toolbar1255 {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.org-filters1255,.org-tabs1255 {display:flex;gap:4px;align-items:center;min-width:0}
+.org-filters1255 button,.org-tabs1255 button {background:transparent;border:1px solid transparent;box-shadow:none;padding:9px 13px;border-radius:8px;color:var(--muted);white-space:nowrap;min-height:40px;font-weight:650}
+.org-filters1255 button:hover,.org-tabs1255 button:hover {color:var(--text);background:var(--surface)}
+.org-filters1255 button[aria-pressed=true] {border-color:var(--border);background:var(--surface);color:var(--text)}
+.org-toolbar1255>.search {width:clamp(210px,30%,320px);margin:0;min-height:42px}
+.org-grid1255 {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;align-items:stretch}
+.org-list-card1255 {display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:13px;background:var(--panel);box-shadow:0 3px 12px #0001}
+.org-list-card1255:hover {border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.org-cover1255 {height:118px;background:var(--surface);overflow:hidden}
+.org-cover1255 img,.org-detail-cover1255 img {display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.org-list-content1255 {padding:16px;display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
+.org-list-title1255,.org-detail-head1255 {display:flex;align-items:center;gap:12px;min-width:0}
+.org-emblem1255 {display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden;color:var(--accent);font-weight:780;font-size:18px;letter-spacing:-.03em}
+.org-emblem1255 img {width:100%;height:100%;display:block;object-fit:contain;object-position:center}
+.org-emblem-small1255 {flex-basis:40px;width:40px;height:40px;border-radius:8px;font-size:14px}
+.org-emblem-large1255 {flex-basis:68px;width:68px;height:68px;border-radius:12px;font-size:24px}
+.org-name1255,.org-detail-name1255 {flex:1;min-width:0}
+.org-name1255 h2,.org-detail-name1255 h2 {margin:0;font-size:18px;line-height:1.23;letter-spacing:-.02em;font-weight:720;overflow-wrap:anywhere}
+.org-name1255 p,.org-detail-name1255 p {margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
+.org-status1255 {padding:3px 7px;border-radius:6px;border:1px solid var(--border);color:var(--muted);font-size:11px;line-height:1.45;white-space:nowrap;align-self:flex-start}
+.org-status1255[data-org-status="Destruida"],.org-status1255[data-org-status="Disuelta"] {color:#dc9a8f;border-color:color-mix(in srgb,#dc9a8f 35%,var(--border))}
+.org-list-description1255 {margin:0;font-size:13px;line-height:1.55;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.org-list-meta1255 {display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.org-self1255 {display:grid;gap:4px;padding:8px 10px;background:color-mix(in srgb,var(--accent) 8%,var(--panel));border-radius:7px;font-size:12px;color:var(--text)}
+.org-self1255 b {color:var(--accent)}
+.org-list-actions1255 {margin-top:auto;display:flex;padding-top:3px}
+.org-list-actions1255 button {width:100%;text-align:center;min-height:40px}
+.org-empty1255 {font-size:13px;color:var(--muted);padding:14px 0;margin:0}
+.org-inbox1255 {margin-bottom:20px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.org-section-heading1255 {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.org-section-heading1255 h2,.org-section-heading1255 h3 {margin:0;font-size:16px;letter-spacing:-.015em}
+.org-section-heading1255>span {font-size:13px;color:var(--muted)}
+.org-request-list1255 {display:grid;gap:6px}
+.org-request1255 {display:flex;align-items:center;gap:10px;min-width:0;border-bottom:1px solid var(--border);padding:12px 0}
+.org-request1255:last-child {border-bottom:0}
+.org-request-info1255,.org-relation-info1255 {flex:1;min-width:0}
+.org-request-info1255 strong,.org-relation-info1255 strong {display:block;font-size:13px;line-height:1.4}
+.org-request-info1255 p,.org-relation-info1255 span {display:block;color:var(--muted);font-size:12px;margin:2px 0 0}
+.org-request-note1255 {display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.org-request1255>button {flex-shrink:0;min-height:36px}
+.org-disclosure1255 {margin-top:8px;padding:8px 0 0;border-top:1px solid var(--border)}
+.org-disclosure1255 summary {cursor:pointer;color:var(--muted);font-size:13px}
+.org-detail1255 {display:grid;gap:0;max-width:100%}
+.org-detail-cover1255 {height:clamp(120px,23vw,230px);overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.org-detail-head1255 {padding:16px 2px 18px}
+.org-detail-name1255 h2 {font-size:clamp(19px,2.4vw,25px)}
+.org-detail-name1255 p {font-size:13px}
+.org-tabs1255 {border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:thin;padding-bottom:0;align-items:stretch}
+.org-tabs1255 button {border-radius:7px 7px 0 0;border:0;border-bottom:2px solid transparent;padding:10px 12px;margin-bottom:0}
+.org-tabs1255 button[aria-selected=true] {border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.org-tab-panel1255 {display:grid;gap:0;min-width:0}
+.org-section1255 {padding:18px 0;border-bottom:1px solid var(--border);min-width:0}
+.org-section1255:last-child {border-bottom:0}
+.org-section-actions1255,.org-member-actions1255,.org-management-actions1255 {display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.org-management-actions1255 {padding:4px 0}
+.org-text1255 {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}
+.org-facts1255 {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin-top:16px}
+.org-fact1255 {min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.org-fact1255 span,.org-fact1255 strong {display:block}
+.org-fact1255 span {font-size:11px;color:var(--muted);margin-bottom:2px}
+.org-fact1255 strong {font-size:13px;line-height:1.4}
+.org-members1255,.org-sheet-list1255,.org-ranks1255 {display:grid;gap:0}
+.org-member1255,.org-own-row1255,.org-rank1255 {display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);min-width:0}
+.org-member1255:last-child,.org-own-row1255:last-child,.org-rank1255:last-child {border-bottom:0}
+.org-member-id1255 {display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.org-member-id1255>div {min-width:0}
+.org-member-id1255 strong,.org-member-id1255 span:not(.org-person-mark1255) {display:block}
+.org-member-id1255 strong {font-size:14px}
+.org-member-id1255 span:not(.org-person-mark1255) {font-size:12px;color:var(--muted)}
+.org-person-mark1255 {display:grid;place-items:center;border:1px solid var(--border);background:var(--surface);width:38px;height:38px;flex:0 0 38px;border-radius:50%;font-weight:700;color:var(--muted);font-size:12px}
+.org-own-row1255 strong,.org-rank-title1255 {flex:1;min-width:0}
+.org-own-row1255 span,.org-rank-count1255,.org-rank-note1255 {color:var(--muted);font-size:12px}
+.org-incompat1255 {font-size:12px;color:var(--muted);margin:12px 0 0}
+.org-event1255 {padding:14px 0 14px 16px;border-left:2px solid var(--border);margin-left:4px}
+.org-event1255 time {display:block;color:var(--muted);font-size:12px}
+.org-event1255 h4 {margin:4px 0;font-size:14px}
+.org-request-diff1255 {padding:10px 0;border-bottom:1px solid var(--border)}
+.org-request-diff1255 p {margin:4px 0}
+.org-request-art1255 {display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+.org-request-art1255 img {max-width:100%;max-height:200px;object-fit:contain;border-radius:8px;border:1px solid var(--border)}
+.org-context1255 {background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:8px;margin:10px 0}
+.org-context1255 strong {display:block;margin-bottom:5px}
+.org-context1255 p {margin:3px 0}
+.org-form1255 {display:grid;gap:14px}
+.org-form-section1255 {border:1px solid var(--border);border-radius:11px;background:color-mix(in srgb,var(--panel) 95%,var(--surface));padding:16px;min-width:0}
+.org-form-section1255 h3 {font-size:15px;margin:0 0 12px}
+.org-form-section1255 .field:last-child,.org-form-disclosure-body1255 .field:last-child {margin-bottom:0}
+.org-form1255 textarea {min-height:90px;resize:vertical}
+.org-form1255 input,.org-form1255 select,.org-form1255 textarea {max-width:100%;min-width:0}
+.org-form-help1255 {color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 12px}
+.org-form-section1255>.org-form-help1255:last-child,.org-form-disclosure-body1255>.org-form-help1255:last-child {margin:8px 0 0}
+.org-form-advanced1255 {display:grid;gap:7px}
+.org-form-disclosure1255 {margin:0;border:1px solid var(--border);border-radius:9px;background:var(--panel);min-width:0}
+.org-form-disclosure1255>summary {display:list-item;padding:13px 15px;cursor:pointer;line-height:1.4;font-weight:680;list-style-position:inside}
+.org-form-disclosure1255[open]>summary {border-bottom:1px solid var(--border)}
+.org-form-disclosure-body1255 {padding:14px;min-width:0}
+.org-form-disclosure-body1255 .imagefield img {display:block;max-height:140px;max-width:100%;object-fit:contain;margin:8px 0 0;border-radius:8px}
+.org-role-editor1255 {display:grid;gap:12px}
+.org-role-edit-row1255 {display:flex;align-items:flex-end;gap:9px;padding:7px 0;border-bottom:1px solid var(--border);min-width:0}
+.org-role-edit-row1255 label {flex:1;min-width:0;margin:0}
+.org-role-edit-row1255 label span {display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.org-role-edit-row1255 input {width:100%;margin:0}
+.org-role-edit-row1255 input[readonly] {opacity:.78}
+.org-role-edit-actions1255 {display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.org-role-edit-actions1255 button {min-width:36px;padding:7px 9px;min-height:36px}
+.org-role-edit-actions1255 small {color:var(--muted);font-size:11px}
+.org-role-editor1255>[data-org-role-add1255] {justify-self:start}
+.org-permission-grid1255 {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.org-permission-grid1255 .check {margin:0;padding:8px 10px;border:1px solid var(--border);border-radius:7px;align-items:center;min-width:0}
+.org-permission-grid1255 .check input {flex-shrink:0}
+.org-fixed1255 {padding:7px 0}
+.org-form1255 [data-org-close1255] {padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);margin-top:12px}
+html[data-cards080="list"] .org-grid1255 {grid-template-columns:1fr}
+html[data-cards080="list"] .org-cover1255 {display:none}
+@media(min-width:1050px){.org-grid1255 {grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
+@media(max-width:760px){
+ .org-toolbar1255 {align-items:stretch;gap:10px}
+ .org-filters1255 {max-width:100%;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}
+ .org-toolbar1255>.search {width:100%}
+ .org-grid1255 {grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+ .org-list-content1255 {padding:13px;gap:10px}
+ .org-detail-head1255 {gap:10px;padding:13px 0}
+ .org-emblem-large1255 {flex-basis:52px;width:52px;height:52px;font-size:18px}
+ .org-tabs1255 {gap:1px}
+ .org-tabs1255 button {padding:9px 10px;font-size:13px}
+ .org-section1255 {padding:14px 0}
+ .org-member1255 {flex-wrap:wrap;gap:8px}
+ .org-member-actions1255 {width:100%;margin-left:48px;max-width:calc(100% - 48px)}
+ .org-section-actions1255 {width:100%}
+ .org-request1255 {flex-wrap:wrap;gap:8px}
+ .org-request1255>button {margin-left:48px}
+ .org-form-section1255 {padding:12px}
+ .org-form-disclosure1255>summary {padding:12px}
+ .org-form-disclosure-body1255 {padding:12px}
+ .org-role-edit-row1255 {flex-wrap:wrap}
+ .org-role-edit-row1255 label {flex-basis:100%}
+ .org-role-edit-actions1255 {justify-content:flex-end;width:100%}
+ .org-own-row1255 {flex-wrap:wrap}
+ .org-rank-note1255 {display:none}
+}
+@media(max-width:360px){.org-list-title1255,.org-detail-head1255 {flex-wrap:wrap}.org-name1255,.org-detail-name1255 {flex-basis:calc(100% - 64px)}.org-status1255 {margin-left:62px}.org-facts1255 {grid-template-columns:1fr}}
