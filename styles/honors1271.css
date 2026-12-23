@@ -31,3 +31,11 @@
 }
 @keyframes og-event-grad1273{0%,100%{background-position:center,50% 50%}25%{background-position:center,0% 0%}75%{background-position:center,100% 100%}}
 @keyframes og-stamp-grad1273{0%,100%{background-position:50% 50%}25%{background-position:0% 0%}75%{background-position:100% 100%}}
+
+/* Native swatch and editable HEX share a single canonical color value. */
+.og-honor-color-controls1275{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:stretch;gap:8px;max-width:290px}
+form:has([data-exclusive-preview126]) .og-honor-color-controls1275 input[type=color]{width:100%;height:44px;min-height:44px;margin:0;padding:3px}
+.og-honor-color-controls1275 input[data-honor-hex1275]{width:100%;height:44px;margin:0;padding:8px 12px;font:600 16px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.025em}
+.og-honor-color-controls1275 input[aria-invalid=true]{border-color:#e87979}
+.og-honor-hex-error1275{color:#e87979;display:block;margin-top:3px}
+.og-honor-hex-error1275[hidden],.og-honor-color1275[hidden]{display:none!important}
