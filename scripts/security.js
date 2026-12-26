@@ -40,17 +40,35 @@ function setupMfa130(data,username,send){
  });
 }
 
+const registrationIds1278=new Map();
+function registrationId1278(username){
+  const name=String(username??'').trim().normalize('NFKC').toLowerCase(),key='og:registration1278:'+name;
+  let id=registrationIds1278.get(key);
+  try{id=sessionStorage.getItem(key)||id;}catch{}
+  if(!id||!/^[0-9a-f-]{36}$/i.test(id))id=crypto.randomUUID();
+  registrationIds1278.set(key,id);try{sessionStorage.setItem(key,id);}catch{}
+  return {id,clear(){registrationIds1278.delete(key);try{sessionStorage.removeItem(key);}catch{}}};
+}
 async function login090(register,credentials,form){if(register&&String(credentials.username??'').trim().length>24)throw Error('El nombre de usuario admite hasta 24 caracteres.');
   const send=extra=>rpc('/login',{...credentials,...extra});
-  let r=await (register?rpc('/register',credentials):send({}));
-  if(r.mfa==='registered')r=await send({});
-  if(r.mfa==='verify'){
-    const answer=await securityPrompt090('Verifica tu identidad',[],[['code','Código del autenticador o de recuperación','text']],'Entrar');
-    return send({secondFactor:answer.code});
+  const pending=register?registrationId1278(credentials.username):null;
+  let r=await (register?rpc('/register',{...credentials,requestId:pending.id}):send({}));
+  const registered=register&&r.mfa==='registered';
+  if(register)pending.clear();
+  try{
+    if(r.mfa==='registered')r=await send({});
+    if(r.mfa==='verify'){
+      const answer=await securityPrompt090('Verifica tu identidad',[],[['code','Código del autenticador o de recuperación','text']],'Entrar');
+      return await send({secondFactor:answer.code});
+    }
+    if(r.mfa==='begin')r=await send({factorAction:'begin'});
+    if(r.mfa==='setup')return await setupMfa130(r,credentials.username,send);
+    if(registered&&(!r?.token||!r.state))throw Error('No se pudo confirmar la sesión.');
+    return r;
+  }catch(e){
+    if(registered)throw Object.assign(Error('Tu cuenta se ha creado. No se pudo iniciar sesión automáticamente. '+(e?.message||'Inicia sesión con tu usuario y contraseña.')),{registered1278:true,username1278:credentials.username});
+    throw e;
   }
-  if(r.mfa==='begin')r=await send({factorAction:'begin'});
-  if(r.mfa==='setup')return setupMfa130(r,credentials.username,send);
-  return r;
 }
 
 async function manageSecondFactor090(){
