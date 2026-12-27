@@ -40,6 +40,16 @@ const helpFields123=Object.freeze({"v_custom125-kind":"El tipo adapta el cuestio
  bonusMax096:'Máxima bonificación de equipamiento permitida en esta actividad.'
 });
 const helpLabels123=Object.freeze({
+ "Destinatarios":"Selecciona las cuentas o personajes que recibirán la misma distinción. La búsqueda no borra los seleccionados.",
+ "Distinción":"El diseño y la edición disponibles de la recompensa que vas a otorgar.",
+ "Tipo de destinatario":"Cuenta: la distinción pertenece al usuario. Personaje: la recibe una ficha concreta.",
+ "Dedicatoria visible (opcional)":"Texto que acompaña a cada copia otorgada.",
+ "Color del texto del distintivo":"Color de las letras que se muestran en el sello conmemorativo.",
+ "Animar el degradado al pasar el ratón":"Desplaza el degradado al situar el cursor sobre el distintivo. En pantalla táctil se conserva el diseño sin depender del cursor.",
+ "Orientación del degradado":"Dirección en la que se enlazan los colores del distintivo.",
+ "Edición máxima (0 = ilimitada, 1 = única)":"Número máximo de copias que pueden emitirse; las retiradas siguen contando para conservar la numeración.",
+ "Tipo de organización":"Describe qué clase de grupo es: clan, escuela de combate, ejército, gremio, empresa u otra agrupación según su finalidad.",
+
  'Tipo de estilo':'Sin etapas se aprende una única vez. Por etapas exige un informe de aprendizaje para obtenerlo y otros para avanzar hasta completar su progresión.',
  'Notas heredadas comunes':'Texto que no pudo dividirse con seguridad durante la migración del formato antiguo. Revísalo y distribúyelo entre los requisitos o efectos de las etapas cuando corresponda.',
  'Horas base de aprendizaje (opcional)':'Horas exigidas para esta etapa antes de aplicar los factores de raza, variante y potencial que correspondan. Una vía con horas específicas sustituye este valor. Vacío significa que la etapa no fija horas propias.',
