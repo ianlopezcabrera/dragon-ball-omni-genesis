@@ -31,6 +31,6 @@ function open(){
   period.onchange=load;box.querySelector('[data-stat-refresh1282]').onclick=load;load();
  }});
 }
-const old=render;render=function(){const r=old.apply(this,arguments);if(allowed()){const side=document.querySelector('.side'),anchor=side?.querySelector('[data-nav="profile"]');if(anchor&&!side.querySelector('[data-owner-stats1282]')){const b=document.createElement('button');b.type='button';b.className='nav';b.dataset.ownerStats1282='1';b.innerHTML=icon080('ranking')+' <span>Estadísticas privadas</span>';b.onclick=open;anchor.before(b);}}return r;};
+const old=render;render=function(){const r=old.apply(this,arguments);if(allowed()){const side=document.querySelector('.side'),anchor=side?.querySelector('[data-nav="profile"]');if(anchor&&!side.querySelector('[data-owner-stats1282]')){const b=document.createElement('button');b.type='button';b.className='nav';b.dataset.ownerStats1282='1';b.innerHTML='<span class="notice-nav-label155">'+icon080('ranking')+'Estadísticas privadas</span>';b.onclick=()=>{if(mobileQuery1512.matches)mobileClose1512();open();};anchor.before(b);}}return r;};
 if(me&&allowed())render();
 })();
